@@ -126,7 +126,7 @@ Every meeting lives in one file, which feeds the meetings calendar page, the hom
 Jinja2 templates in `templates/`:
 - `layouts/` — `base.html`, `home.html`, `page.html`, `detail.html`
 - `pages/` — One template per page (`index.html`, `about.html`, `members.html`, `projects.html`, `whatsnew.html`, `meetings.html`, `learn.html`)
-- `components/` — Reusable partials (`head.html`, `navigation.html`, `home-lead.html`, `footer.html`, `banner.html`, `icons.html`, `upcoming-meetings-calendar.html`, `next-meeting.html`, `calendar-entry.html`)
+- `components/` — Reusable partials (`head.html`, `navigation.html`, `home-lead.html`, `join-card.html`, `footer.html`, `banner.html`, `icons.html`, `upcoming-meetings-calendar.html`, `next-meeting.html`, `calendar-entry.html`)
 - `cards/` — Card components for listings
 - `details/` — Detail page templates for individual items
 

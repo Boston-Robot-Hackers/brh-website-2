@@ -4,6 +4,17 @@ Completed-work log. `process/02-doc/current.md`'s `## Open` section is the only
 part that matters for new work; entries move here once done, per
 `.claude/process.md`'s checkpoint step.
 
+## 2026-12-17 (F31 Join card on Home)
+
+* A Join card beside the intro replaces the home page QR code and the join link
+  in the mission text. It opens the Google signup form with the visitor's email
+  filled in.
+* `config/site.json` has `signup_form_url` and `signup_email_field` in place of
+  `signup_url`.
+* Removed the QR generator, and the `segno`, `zxing-cpp` and `pillow` packages.
+* Fixed the ROSbot parts list's Build Pack link, and typos there and on the
+  speaker FAQ (chore 51).
+
 ## 2026-12-17 (F30 closed, safer deploys)
 
 * Closed F30. The first scheduled deploy succeeded, about six hours after its

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # test_home_content_preserved — Built home page keeps all real content
 # Author: Pito Salas and Claude Code
-# Version: 2
+# Version: 3
 # Created: 2026-09-21
-# Updated: 2026-11-05
+# Updated: 2026-12-17
 # Open Source Under MIT license
 from pathlib import Path
 
@@ -57,11 +57,6 @@ def test_pupper_spotlight_present(built_index_html):
     assert "Meet Pupper" in built_index_html
     assert "images/projects/pupper_standing.jpg" in built_index_html
     assert "projects/pupper.html" in built_index_html
-
-
-def test_qr_code_present(built_index_html):
-    assert "images/signup-qr.png" in built_index_html
-    assert 'alt="' in built_index_html
 
 
 def test_upcoming_meetings_present(built_index_html):

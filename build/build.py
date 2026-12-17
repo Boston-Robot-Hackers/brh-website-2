@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # build — Modular build script for Boston Robot Hackers website
 # Author: Pito Salas and Claude Code
-# Version: 10
+# Version: 11
 # Created: 2026-09-21
-# Updated: 2026-12-16
+# Updated: 2026-12-17
 # Open Source Under MIT license
 """Split into focused modules for better maintainability."""
 
@@ -113,6 +113,7 @@ class WebsiteBuilder:
 
     def build_index(self):
         """Build the main index.html file."""
+        self.require_config("signup_form_url", "signup_email_field")
         news_content = self.build_whatsnew()
         mission_content = self.content_manager.process_single_content_file("home.md")
         next_main, rail_meetings = split_home_meetings(
@@ -372,8 +373,6 @@ class WebsiteBuilder:
         # Copy static assets
         self.asset_manager.copy_assets()
         self.asset_manager.copy_css_files()
-        self.require_config("signup_url")
-        self.asset_manager.generate_signup_qr(self.site_config["signup_url"])
 
         # Generate syntax highlighting CSS
         self.asset_manager.generate_pygments_css("default")

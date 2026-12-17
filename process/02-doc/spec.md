@@ -29,8 +29,9 @@ Boston Robot Hackers Website (brh-website-2)
 * Showcase the community's activity — news, meetings, member profiles,
   and projects — kept current via Markdown content edits, not code
   changes.
-* Convert visitors into members: a prominent signup link/QR code
-  (`config/site.json`'s `signup_url`) drives to an external Google Form.
+* Convert visitors into members: a Join card on Home takes an email and opens
+  an external Google Form with it filled in (`config/site.json`'s
+  `signup_form_url` and `signup_email_field`).
 * Point newcomers and existing members at curated learning resources for
   robotics (ROS, CV, ML, SLAM, motion planning, etc.).
 * Stay simple to maintain: plain Markdown + frontmatter content, no CMS,
@@ -42,13 +43,14 @@ Boston Robot Hackers Website (brh-website-2)
 * No dynamic/server-side behavior — everything is pre-rendered at build
   time to static HTML.
 * No in-site data collection (signup, RSVPs, forms) — those are delegated
-  to external tools (Google Forms, Eventbrite links in news posts).
+  to external tools (Google Forms, Eventbrite links in news posts). The Join
+  card's email goes straight to Google Forms; the site never stores it.
 * No e-commerce, payments, or member-only/gated content.
 * No mobile app — responsive static web only.
 
 ## Key Users
 * **Prospective members** — browse Home/About/Learn, decide whether to
-  join, and use the signup link/QR code to request an invite.
+  join, and use the Join card or the About page's link to request an invite.
 * **Current club members** — check upcoming meetings, read news/updates,
   browse projects and the member directory, use Learn's curated links.
 * **Club organizer(s)** (currently Pito Salas, per `content/about.md`) —

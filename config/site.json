@@ -17,6 +17,7 @@
   "projects_subtitle": "Current community initiatives",
   "projects_button_text": "Explore All Projects",
   "footer_text": "© 2025 Boston Robot Hackers. Building the future, one robot at a time.",
-  "signup_url": "https://forms.gle/JmxhSMc8iypZwj1z9",
+  "signup_form_url": "https://docs.google.com/forms/d/e/1FAIpQLScYvvhPZmbpyqAoFFkcD_cis5RfagIL6OsL_Nk_qc4a7bsakQ/viewform",
+  "signup_email_field": "entry.2045429488",
   "valid_hashtags": ["ROS", "CV", "ML", "SLAM", "NLP", "AI", "firmware", "embeddedsystems", "controlsystems", "networking", "software", "python", "C++", "simulation", "perception", "space", "student", "professional", "retired", "maker", "entrepreneur", "research"]
 }

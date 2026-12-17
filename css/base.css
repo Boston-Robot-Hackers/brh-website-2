@@ -130,6 +130,12 @@ button, input, select, textarea {
   --text-muted: #4a4a4a;
 }
 
+/* White text needs the deeper red in both themes. */
+.join-card__button {
+  --primary: #d00029;
+  --primary-hover: #a80021;
+}
+
 /* Archivo Narrow throughout (Option D's single condensed-grotesk system),
  * body text included, not just headings. */
 body {

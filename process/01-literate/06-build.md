@@ -1,6 +1,6 @@
 ---
-version: "1.6"
-generated: "2026-12-16"
+version: "1.7"
+generated: "2026-12-17"
 ---
 
 # build — orchestrating the whole site
@@ -92,6 +92,11 @@ next_main, rail_meetings = split_home_meetings(
 )
 ```
 
+Before any of that, it checks that `signup_form_url` and `signup_email_field`
+are set. The Join card's form is built from both, and Jinja renders a missing
+value as an empty string, so **a typo in config would otherwise publish a Join
+button that goes nowhere**.
+
 ### Standalone pages: a folder instead of a method
 
 `build_content_pages` is the one builder that isn't tied to a single page.
@@ -131,7 +136,8 @@ RosbotSection(self.content_manager, self.page_builder).build()
 
 ## The two feeds
 
-Two outputs aren't HTML pages, and both validate their config first:
+Two outputs aren't HTML pages. Like `build_index`, both validate their config
+first:
 
 ```python
 def require_config(self, *keys: str):

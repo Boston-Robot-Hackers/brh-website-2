@@ -1,12 +1,6 @@
 <!-- Home page lead block - Option D lead section (kicker/headline/subtitle/
-     mission copy/byline) plus a full-bleed photo. Home-page-only. -->
+     mission copy/byline) with the Join card beside it, plus a full-bleed photo. Home-page-only. -->
 <div class="home-lead-row">
-    <div class="home-lead__qr-block">
-        <img src="images/signup-qr.png"
-             alt="Scan to sign up for Boston Robot Hackers"
-             width="140" height="140" class="home-lead__qr">
-        <p class="home-lead__qr-caption">Join BRH</p>
-    </div>
     <section class="home-lead">
         <p class="home-lead__eyebrow"><a href="index.html">Home</a> &nbsp;|&nbsp; <a href="about.html">Community</a></p>
         <p class="label home-lead__kicker">Community</p>
@@ -17,6 +11,7 @@
             Meets monthly at <a href="https://www.artisansasylum.com" target="_blank">Artisans Asylum, 96 Holton Street, Allston</a>
         </p>
     </section>
+    {% include 'components/join-card.html' %}
 </div>
 
 <figure class="home-lead__photo">

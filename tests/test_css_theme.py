@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # test_css_theme — Tests that CSS colors go through theme variables in both modes
 # Author: Pito Salas and Claude Code
-# Version: 6
+# Version: 7
 # Created: 2026-09-21
-# Updated: 2026-11-05
+# Updated: 2026-12-17
 # Open Source Under MIT license
 import re
 from pathlib import Path
@@ -30,7 +30,7 @@ DARK_MODE_VARS = {
 }
 
 # Colors intentionally left hardcoded outside base.css: the banner's fallback
-# background, and white behind the QR code and meeting date boxes. They
+# background, and white on meeting date boxes. They
 # look the same in both themes, so they don't need a variable.
 BESPOKE_CHROME_HEX = {"#1a1a1a", "#ffffff"}
 

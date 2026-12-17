@@ -1,46 +1,90 @@
 /* Pages: rules used on a single page or page type. */
 
-/* ---- Home page lead block. The QR sits in the row's own left column,
- * beside the centered text, so it can be sized larger. ---- */
+/* ---- Home page lead block: the intro, with the Join card to its right. ---- */
 .home-lead-row {
   display: flex;
-  align-items: flex-start;
-  gap: 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
   max-width: 1060px;
   margin: 2rem auto 0;
   padding: 0 1.5rem;
 }
 
-.home-lead__qr-block {
-  flex-shrink: 0;
-  margin-top: 1.8rem;
-  text-align: center;
+.join-card {
+  flex: 0 0 20rem;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border: var(--rule);
+  border-radius: var(--radius-lg);
 }
 
 @media (max-width: 760px) {
   .home-lead-row {
     flex-direction: column;
+    align-items: stretch;
+    gap: 1.2rem;
   }
 
-  .home-lead__qr-block {
-    margin-top: 0;
+  .join-card {
+    flex: none;
   }
 }
 
-.home-lead__qr {
-  width: 140px;
-  height: 140px;
-  padding: 5px;
-  background: #ffffff;
-  border: var(--rule);
+.join-card__title {
+  margin: 0 0 1rem;
+  font-size: var(--fs-xl);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.join-card__row {
+  display: flex;
+  overflow: hidden;
+  border: var(--rule-strong);
   border-radius: var(--radius);
 }
 
-.home-lead__qr-caption {
-  margin: 0.4rem 0 0;
+/* The ring goes around the whole box, in place of the input's own outline */
+.join-card__row:focus-within {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.join-card__email {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 1rem;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.join-card__email::placeholder {
+  color: var(--text-muted);
+}
+
+.join-card__button {
+  padding: 0.7rem 1.4rem;
+  color: white;
   font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: var(--primary);
+  border: 0;
+  cursor: pointer;
+}
+
+.join-card__button:hover,
+.join-card__button:focus-visible {
+  background: var(--primary-hover);
+}
+
+.join-card__note {
+  margin: 0.45rem 0 0;
   font-size: var(--fs-sm);
-  color: var(--primary);
+  color: var(--text-muted);
 }
 
 .home-lead {

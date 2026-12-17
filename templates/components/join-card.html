@@ -1,0 +1,14 @@
+<!-- Join card - Email box that opens the Google signup form with the email filled in. Home-page-only. -->
+<aside class="join-card">
+    <h2 class="join-card__title">Join a group that meets in person</h2>
+    <form action="{{ site.signup_form_url }}" target="_blank">
+        <input type="hidden" name="usp" value="pp_url">
+        <div class="join-card__row">
+            <input type="email" name="{{ site.signup_email_field }}" required
+                   autocomplete="email" placeholder="you@example.com"
+                   aria-label="Your email" class="join-card__email">
+            <button type="submit" class="join-card__button">Join</button>
+        </div>
+        <p class="join-card__note">Next: a few quick questions.</p>
+    </form>
+</aside>
