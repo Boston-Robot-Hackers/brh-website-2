@@ -52,8 +52,6 @@ videos to `images/meetings/`, probably for a Dec 10 report. No page uses them.
 robotics" in the welcome text, and consider making location, "Tell us something
 about you" and "What is your interest" optional.
 
-**Home page idea not decided**: drop the "Home | Community" line.
-
 **Open features (none started)**: F12 (build as a real package), F13 (unify
 CI/local build invocation), F14 (reduce page-builder boilerplate), F15
 (remove inline styles), F16 (robust root-dir detection). None has a task

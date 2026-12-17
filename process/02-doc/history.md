@@ -12,6 +12,8 @@ part that matters for new work; entries move here once done, per
 * `config/site.json` has `signup_form_url` and `signup_email_field` in place of
   `signup_url`.
 * Removed the QR generator, and the `segno`, `zxing-cpp` and `pillow` packages.
+* Removed the "Home | Community" line and the red "Community" label above the
+  home page title (chore 52).
 * Fixed the ROSbot parts list's Build Pack link, and typos there and on the
   speaker FAQ (chore 51).
 

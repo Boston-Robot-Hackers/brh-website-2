@@ -91,25 +91,6 @@
   max-width: 850px;
 }
 
-.home-lead__eyebrow {
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: var(--text-muted);
-  margin: 0 0 0.9rem;
-  padding-bottom: 0.9rem;
-  border-bottom: var(--rule);
-}
-
-.home-lead__eyebrow a {
-  color: var(--text-muted);
-  text-decoration: underline;
-}
-
-.home-lead__kicker {
-  margin-bottom: 0.4rem;
-}
-
 .home-lead__title {
   font-weight: 900;
   font-size: clamp(2.4rem, 5vw, 3.4rem);

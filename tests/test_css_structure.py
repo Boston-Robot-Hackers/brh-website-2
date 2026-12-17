@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # test_css_structure — Locks in the CSS scales, shared styles and four-file split
 # Author: Pito Salas and Claude Code
-# Version: 3
+# Version: 4
 # Created: 2026-11-05
-# Updated: 2026-12-16
+# Updated: 2026-12-17
 # Open Source Under MIT license
 import re
 from pathlib import Path
@@ -77,7 +77,6 @@ def test_labels_share_one_style():
     assert "text-transform: uppercase" in label
     assert "font-size: var(--fs-xs)" in label
     kicker_rules = [
-        ".home-lead__kicker",
         ".detail-brief-header__kicker",
         ".member-projects-label",
     ]
