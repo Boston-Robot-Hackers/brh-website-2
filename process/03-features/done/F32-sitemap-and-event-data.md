@@ -1,7 +1,7 @@
 # F32 — Sitemap and event data for search engines and AI tools
 **Priority**: Medium
 **Date Created:** 2026-12-17
-**Done:** no
+**Done:** yes
 **Tasks File Created:** yes
 **Tests Written:** yes
 **Test Passing:** yes

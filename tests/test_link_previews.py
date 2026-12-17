@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # test_link_previews — Tests for page descriptions, preview tags and shared site text
 # Author: Pito Salas and Claude Code
-# Version: 1
+# Version: 2
 # Created: 2026-12-17
 # Updated: 2026-12-17
 # Open Source Under MIT license
@@ -124,7 +124,7 @@ def test_every_page_starts_with_the_doctype(pages):
         assert html.lstrip().startswith("<!DOCTYPE html>"), name
 
 
-@pytest.mark.parametrize("key", ["description", "meeting_place"])
+@pytest.mark.parametrize("key", ["description", "meeting_place", "registration_url"])
 def test_missing_setting_fails_the_build(key):
     builder = WebsiteBuilder()
     del builder.site_config[key]

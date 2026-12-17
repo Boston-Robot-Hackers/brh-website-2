@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # discovery — Sitemap and event data for search engines and AI tools
 # Author: Pito Salas and Claude Code
-# Version: 1
+# Version: 2
 # Created: 2026-12-17
 # Updated: 2026-12-17
 # Open Source Under MIT license
@@ -13,6 +13,7 @@ each announcement page embeds as JSON-LD. Hands-on meetings are left out
 because the club doesn't publicize them.
 """
 
+from datetime import date
 from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.parse import quote
@@ -66,15 +67,32 @@ def event_data(event: dict[str, Any], image: str, site: dict) -> dict[str, Any]:
     }
 
 
+def free_registration(site: dict) -> dict[str, dict[str, str]]:
+    """The Event field saying a talk is free, and where to register."""
+    return {
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": site["registration_url"],
+        }
+    }
+
+
 def announcement_events(
-    events: list[dict[str, Any]], posts: list[dict[str, Any]], site: dict
+    events: list[dict[str, Any]], posts: list[dict[str, Any]], site: dict, today: date
 ) -> dict[str, dict[str, Any]]:
-    """Map each announcement's post id to its talk's Event data."""
+    """Map each announcement's post id to its talk's Event data.
+
+    Only talks dated today or later get the registration link.
+    """
     images = {f"news/{post['id']}.html": post["image"] for post in posts}
     return {
-        PurePosixPath(event["page_path"]).stem: event_data(
-            event, images[event["page_path"]], site
-        )
+        PurePosixPath(event["page_path"]).stem: {
+            **event_data(event, images[event["page_path"]], site),
+            **(free_registration(site) if event["start"].date() >= today else {}),
+        }
         for event in events
         if event["kind"] == "main"
         and event["speaker"]

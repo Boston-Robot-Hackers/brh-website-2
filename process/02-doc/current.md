@@ -44,10 +44,6 @@ templates" on 2026-12-17. It's live, and stays in
 `notdone/` until TF28.6: paste a talk's link into Slack or Messages and check
 the preview.
 
-**F32, sitemap and event data**: built, with tests passing. It stays in
-`notdone/` until TF32.4: once it's deployed, run the January 14 page through
-Google's Rich Results Test.
-
 **Very large images**: `images/projects/dome.png` is 18 MB and
 `roombacreate.png` is 6 MB. They load slowly, and some apps may skip them in
 link previews.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # build — Modular build script for Boston Robot Hackers website
 # Author: Pito Salas and Claude Code
-# Version: 13
+# Version: 14
 # Created: 2026-09-21
 # Updated: 2026-12-17
 # Open Source Under MIT license
@@ -153,7 +153,9 @@ class WebsiteBuilder:
             posts,
             self.content_types["news"],
             related_reports=related_reports,
-            events=announcement_events(self.calendar_events(), posts, self.site_config),
+            events=announcement_events(
+                self.calendar_events(), posts, self.site_config, date.today()
+            ),
         )
 
         news_content = self.page_builder.render_compact_news_cards(posts)
@@ -377,7 +379,11 @@ class WebsiteBuilder:
 
         # Every page uses these, and Jinja would render a missing one as nothing
         self.require_config(
-            "site_url", "description", "default_banner_image", "meeting_place"
+            "site_url",
+            "description",
+            "default_banner_image",
+            "meeting_place",
+            "registration_url",
         )
 
         # Clean output directory for fresh build

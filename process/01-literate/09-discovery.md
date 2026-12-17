@@ -57,6 +57,10 @@ The events come from the same `get_calendar_events` that feeds `meetings.ics`.
 That means **the page data and the calendar feed can't disagree**, and the
 Boston time zone, with its winter and summer offsets, is handled in one place.
 
+Main meetings are always free, so each talk dated today or later also gets a
+zero-price offer with the Eventbrite link. Past talks don't, since nobody can
+register for them.
+
 ## Safe inside a script tag
 
 The data is embedded in a `<script>` element, where a stray `</script>` in a

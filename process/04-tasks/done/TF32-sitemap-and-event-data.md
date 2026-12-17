@@ -30,8 +30,10 @@
 **Test**: `uv run pytest` passes in full.
 
 ## TF32.4 — Check it on the live site
-**Status**: not done
+**Status**: done
 
 **Description**: After deploying, run the F32 demo.
 
 **Test**: not feasible to automate, so the user signs off.
+
+**Result**: on 2026-12-17 all 69 sitemap addresses opened on the live site. The user ran Google's Rich Results Test, which reported only the optional `offers` field as missing.

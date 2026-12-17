@@ -4,6 +4,14 @@ Completed-work log. `process/02-doc/current.md`'s `## Open` section is the only
 part that matters for new work; entries move here once done, per
 `.claude/process.md`'s checkpoint step.
 
+## 2026-12-17 (F32 sitemap and event data)
+
+* The build writes `sitemap.xml` and `robots.txt`, and puts schema.org event data
+  on the announcement page of each main meeting with a confirmed speaker and
+  topic. Hands-on meetings are left out, since they aren't publicized.
+* Google's Rich Results Test accepts the event. Upcoming talks also say they're
+  free and link to Eventbrite (chore 55), which clears its one warning.
+
 ## 2026-12-17 (F31 Join card on Home)
 
 * A Join card beside the intro replaces the home page QR code and the join link

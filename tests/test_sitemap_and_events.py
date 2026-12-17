@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # test_sitemap_and_events — Tests for sitemap.xml, robots.txt and talks' Event data
 # Author: Pito Salas and Claude Code
-# Version: 1
+# Version: 2
 # Created: 2026-12-17
 # Updated: 2026-12-17
 # Open Source Under MIT license
 import json
 import re
-from datetime import datetime
+from datetime import date, datetime
 from xml.etree import ElementTree
 
 import pytest
@@ -20,7 +20,9 @@ SITE = {
     "title": "Robot Club",
     "site_url": "https://example.com",
     "default_banner_image": "images/group.jpg",
+    "registration_url": "https://tickets.example.com",
 }
+TODAY = date(2027, 1, 14)
 TALK = {
     "kind": "main",
     "topic": "Robots",
@@ -64,7 +66,7 @@ def test_robots_allows_crawling_and_names_the_sitemap(dist_dir):
 
 
 def test_confirmed_talk_becomes_an_event():
-    event = announcement_events([TALK], [POST], SITE)["ada-talk"]
+    event = announcement_events([TALK], [POST], SITE, TODAY)["ada-talk"]
     assert event["@type"] == "Event"
     assert event["name"] == "Robots"
     assert event["performer"]["name"] == "Ada Lovelace"
@@ -80,15 +82,29 @@ def test_event_times_carry_bostons_offset():
         "start": datetime(2027, 7, 8, 19, 0, tzinfo=BOSTON),
         "end": datetime(2027, 7, 8, 21, 0, tzinfo=BOSTON),
     }
-    winter_event = announcement_events([TALK], [POST], SITE)["ada-talk"]
-    summer_event = announcement_events([summer], [POST], SITE)["ada-talk"]
+    winter_event = announcement_events([TALK], [POST], SITE, TODAY)["ada-talk"]
+    summer_event = announcement_events([summer], [POST], SITE, TODAY)["ada-talk"]
     assert winter_event["startDate"] == "2027-01-14T19:00:00-05:00"
     assert winter_event["endDate"] == "2027-01-14T21:00:00-05:00"
     assert summer_event["startDate"] == "2027-07-08T19:00:00-04:00"
 
 
+def test_talk_today_or_later_is_free_with_a_registration_link():
+    offer = announcement_events([TALK], [POST], SITE, TODAY)["ada-talk"]["offers"]
+    assert offer["price"] == "0"
+    assert offer["priceCurrency"] == "USD"
+    assert offer["url"] == "https://tickets.example.com"
+
+
+def test_past_talk_has_no_registration_link():
+    event = announcement_events([TALK], [POST], SITE, date(2027, 1, 15))["ada-talk"]
+    assert "offers" not in event
+
+
 def test_post_without_an_image_uses_the_default():
-    event = announcement_events([TALK], [{**POST, "image": ""}], SITE)["ada-talk"]
+    event = announcement_events([TALK], [{**POST, "image": ""}], SITE, TODAY)[
+        "ada-talk"
+    ]
     assert event["image"] == "https://example.com/images/group.jpg"
 
 
@@ -102,7 +118,7 @@ def test_post_without_an_image_uses_the_default():
     ],
 )
 def test_other_meetings_get_no_event(change):
-    assert announcement_events([{**TALK, **change}], [POST], SITE) == {}
+    assert announcement_events([{**TALK, **change}], [POST], SITE, TODAY) == {}
 
 
 def test_real_announcement_page_has_its_event(dist_dir):
@@ -120,7 +136,7 @@ def test_other_news_pages_have_no_event(dist_dir, page):
 def test_text_cannot_break_out_of_the_block():
     builder = WebsiteBuilder()
     risky = 'Say "hi" </script><b>'
-    events = announcement_events([{**TALK, "description": risky}], [POST], SITE)
+    events = announcement_events([{**TALK, "description": risky}], [POST], SITE, TODAY)
     post = {**POST, "title": "Talk", "content": "", "metadata": {}}
     builder.page_builder.build_detail_pages(
         [post], builder.content_types["news"], events=events
