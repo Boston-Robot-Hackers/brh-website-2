@@ -117,16 +117,16 @@
 }
 
 /* ---- The next talk, an airmail row leading Home's What's New list. Its
- * paper colors are in base.css. The side margins cancel its padding, so its
- * text lines up with the rows below. ---- */
+ * paper colors are in base.css. The first column is the news image's 130px
+ * less the side padding, so its text lines up with the rows below. ---- */
 .next-meeting {
   position: relative;
   display: grid;
-  grid-template-columns: 130px 1fr auto auto;
+  grid-template-columns: calc(130px - 1rem) 1fr auto auto;
   align-items: center;
   gap: 1.1rem;
-  margin: 0 -1.4rem 0.5rem;
-  padding: 1.3rem 1.4rem;
+  margin: 0 0 0.5rem;
+  padding: 1.3rem 1.4rem 1.3rem 1rem;
   color: var(--text);
   isolation: isolate;
 }
@@ -159,7 +159,7 @@
 .next-meeting__heading {
   margin: 0;
   color: var(--primary);
-  font-size: clamp(1.9rem, 3vw, 2.1rem);
+  font-size: clamp(1.7rem, 3vw, 1.9rem);
   font-weight: 900;
   line-height: 0.95;
   letter-spacing: -0.01em;
@@ -190,7 +190,7 @@
   .next-meeting {
     grid-template-columns: 1fr auto;
     gap: 0.75rem 1rem;
-    margin: 0 -0.75rem 0.5rem;
+    padding: 1.3rem;
   }
 
   .next-meeting__heading {

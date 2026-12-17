@@ -49,17 +49,8 @@ TF30.5 is confirmed:
 * An earlier version, a strip below the photo, is on the local branch
   `saved/airmail-strip`. Delete it once it's not wanted.
 
-**Broken images on three posts**: commit `d06516b` (`make deploy`, 2026-12-16)
-deleted four images that published posts still use. Restore them with
-`git checkout 51d36d5 -- <path>`, or edit the posts:
-
-* `images/meetings/apr4.png` in `content/news/21-april-meeting-summary.md`
-* `images/meetings/hand1.png` and `hand2.png` in
-  `content/news/10-meeting-announcement.md`
-* `images/meetings/skyler2.jpeg` in `content/news/11-fourth-meeting.md`
-
-**New meeting photos not used yet**: the same commit added 9 photos and 3 videos
-to `images/meetings/`, probably for a Dec 10 report. No page uses them.
+**New meeting photos not used yet**: commit `d06516b` added 9 photos and 3
+videos to `images/meetings/`, probably for a Dec 10 report. No page uses them.
 
 **Home page ideas not decided**: replace the QR code with a Join button, and drop
 the "Home | Community" line.
