@@ -43,25 +43,13 @@ it shows the "Speaker and topic to be announced." default, and "TBD" in
 photo, is on the local branch `saved/airmail-strip`. Delete it once it's not
 wanted.
 
-**Suggested next**: the ROSbot parts list and speaker page fixes below, then the
-tests that overwrite `output/`, then F28.
+**Suggested next**: stop the tests overwriting `output/`, then F28.
 
 **New meeting photos not used yet**: commit `d06516b` added 9 photos and 3
 videos to `images/meetings/`, probably for a Dec 10 report. No page uses them.
 
 **Home page ideas not decided**: replace the QR code with a Join button, and drop
 the "Home | Community" line.
-
-**Speaker page follow-ups**: `content/pages/speaker-tips.md` is now an FAQ,
-and these are still open:
-
-* The page title is "FAQ For Speakers", but the link at `content/about.md:33`
-  still says "Tips for Speakers". The filename and URL stay `speaker-tips`,
-  by the user's decision.
-* Typos: "bstract", "When are the meetings ?", a stray colon after "What info
-  do you need from the speaker?", and "which I need those in order to".
-* The "Title of the talk" list is indented four spaces, so it probably renders
-  as a code block. Rendered output not checked.
 
 **Open features (none started)**: F12 (build as a real package), F13 (unify
 CI/local build invocation), F14 (reduce page-builder boilerplate), F15
@@ -85,13 +73,6 @@ Rebuild after testing locally. Same kind of bug as chore 43; not fixed yet.
 **ROSbot session content**: session 1 still has an "Install with xxxx"
 placeholder. Session 3's "By the next meeting" names no tutorial steps yet,
 and sessions 2 and 3 have empty Notes sections.
-
-**ROSbot "What you will need" page** (`content/rosbot/resources/parts-list.md`):
-
-* The Build Pack link's target is its own title, not a URL, so the link is
-  broken.
-* Typos: "scenaraios", "ROS om WSL", "ypu", "At at least", and a stray "/"
-  after the Pixi link.
 
 **ROSbot pages after F27**: the F26 templates were moved onto F27's shared
 classes during the merge. The overview has been checked in a browser. The

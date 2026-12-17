@@ -30,7 +30,7 @@ Our meetings take place at **Artisans Asylum** in Allston, Massachusetts - a per
 
 ## Speaking at BRH
 
-We're always looking for speakers, for both featured talks and lightning talks. Read our [Tips for Speakers](speaker-tips.html), then get in touch.
+We're always looking for speakers, for both featured talks and lightning talks. Read our [FAQ for Speakers](speaker-tips.html), then get in touch.
 
 ## Contact Us
 
