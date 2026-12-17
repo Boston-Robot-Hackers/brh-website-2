@@ -14,6 +14,8 @@ part that matters for new work; entries move here once done, per
 * Removed the QR generator, and the `segno`, `zxing-cpp` and `pillow` packages.
 * Removed the "Home | Community" line and the red "Community" label above the
   home page title (chore 52).
+* Moved the home page photo directly under the menu bar, with the Join card
+  across its bottom edge, and removed the photo's caption (chore 53).
 * Fixed the ROSbot parts list's Build Pack link, and typos there and on the
   speaker FAQ (chore 51).
 

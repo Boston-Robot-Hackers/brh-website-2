@@ -1,38 +1,46 @@
 /* Pages: rules used on a single page or page type. */
 
-/* ---- Home page lead block: the intro, with the Join card to its right. ---- */
+/* ---- Home page lead block: a full-width photo with the intro below it. The
+ * Join card straddles the photo's bottom edge, except on phones, where the
+ * photo is too short and the card goes below the intro. ---- */
+.home-lead__photo {
+  display: block;
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+}
+
 .home-lead-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 3rem;
+  position: relative;
   max-width: 1060px;
-  margin: 2rem auto 0;
+  margin: 1.5rem auto;
   padding: 0 1.5rem;
 }
 
+/* Centered on the photo's edge, which is the row's margin above the row */
 .join-card {
-  flex: 0 0 20rem;
-  padding: 1.5rem;
+  position: absolute;
+  top: -1.5rem;
+  right: 1.5rem;
+  transform: translateY(-50%);
+  width: 21rem;
+  padding: 0.9rem 1.2rem;
   background: var(--bg-card);
-  border: var(--rule);
   border-radius: var(--radius-lg);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.2), 0 12px 28px rgb(0 0 0 / 0.3);
 }
 
 @media (max-width: 760px) {
-  .home-lead-row {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1.2rem;
-  }
-
   .join-card {
-    flex: none;
+    position: static;
+    transform: none;
+    width: auto;
+    margin-top: 1.2rem;
   }
 }
 
 .join-card__title {
-  margin: 0 0 1rem;
+  margin: 0 0 0.6rem;
   font-size: var(--fs-xl);
   line-height: 1.15;
   text-wrap: balance;
@@ -54,7 +62,7 @@
 .join-card__email {
   flex: 1;
   min-width: 0;
-  padding: 0.7rem 1rem;
+  padding: 0.5rem 1rem;
   color: var(--text);
   background: transparent;
   border: 0;
@@ -66,7 +74,7 @@
 }
 
 .join-card__button {
-  padding: 0.7rem 1.4rem;
+  padding: 0.5rem 1.4rem;
   color: white;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -82,7 +90,7 @@
 }
 
 .join-card__note {
-  margin: 0.45rem 0 0;
+  margin: 0.3rem 0 0;
   font-size: var(--fs-sm);
   color: var(--text-muted);
 }
@@ -120,25 +128,6 @@
   font-size: var(--fs-sm);
   color: var(--text-muted);
   margin: 1rem 0 0;
-}
-
-.home-lead__photo {
-  margin: 2rem 0 0;
-}
-
-.home-lead__photo img {
-  width: 100%;
-  max-height: 480px;
-  object-fit: cover;
-  display: block;
-}
-
-.home-lead__photo figcaption {
-  font-style: italic;
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-  margin-top: 0.5rem;
-  padding: 0 1.5rem;
 }
 
 /* ---- The next talk, an airmail row leading Home's What's New list. Its

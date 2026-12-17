@@ -1,5 +1,7 @@
-<!-- Home page lead block - Option D lead section (headline/subtitle/
-     mission copy/byline) with the Join card beside it, plus a full-bleed photo. Home-page-only. -->
+<!-- Home page lead block - Full-bleed photo, then the intro (headline/subtitle/
+     mission copy/byline) and the Join card, which straddles the photo's edge
+     on wide screens. Home-page-only. -->
+<img class="home-lead__photo" src="images/meetings/meeting1-1.jpg" alt="Boston Robot Hackers members at a monthly meeting">
 <div class="home-lead-row">
     <section class="home-lead">
         <h1 class="home-lead__title">{{ site.title }}</h1>
@@ -11,8 +13,3 @@
     </section>
     {% include 'components/join-card.html' %}
 </div>
-
-<figure class="home-lead__photo">
-    <img src="images/meetings/meeting1-1.jpg" alt="Boston Robot Hackers members at a monthly meeting">
-    <figcaption>Members gather monthly at Artisans Asylum in Allston for talks, demos, and hands-on builds.</figcaption>
-</figure>
