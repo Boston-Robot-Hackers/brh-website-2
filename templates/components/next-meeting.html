@@ -11,7 +11,7 @@
     </svg>
     <p class="next-meeting__heading">Next Meeting</p>
     <div class="next-meeting__body">
-        <p class="label story-row__meta">{{ next_meeting.date_obj.strftime('%A, %B') }} {{ next_meeting.date_obj.day }} &middot; {{ talk.time }}</p>
+        <p class="next-meeting__date">{{ next_meeting.date_obj.strftime('%A, %B') }} {{ next_meeting.date_obj.day }} &middot; {{ talk.time }}</p>
         {% if next_meeting.announcement_exists %}
         <h3 class="story-row__title"><a href="news/{{ next_meeting.announcement_html }}">{{ topic }}</a></h3>
         {% else %}
