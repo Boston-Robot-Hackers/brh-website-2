@@ -10,10 +10,10 @@ We are always looking for new speakers. You may have discovered this page on you
 
 **How much do I have to prepare?** I want this to be as easy as possible for you. I tend to promote the talks quite widely. In order to do that I need the following information. I will draft all of it for you for your approval, unless you prefer to do it yourself. 
 
-    * Title of the talk -- from our initial converations we will come up with a few possibilities
-    * Short description for the talk -- Based on our converation I will draft one for your approval
-    * A short bio for the speaker -- With the help of Claude and LinkedIn I will draft a short Bio which I will send to you for approval.
-    * Profile photo and other images: I will search for this and ask for your ok
+- Title of the talk -- from our initial converations we will come up with a few possibilities
+- Short description for the talk -- Based on our converation I will draft one for your approval
+- A short bio for the speaker -- With the help of Claude and LinkedIn I will draft a short Bio which I will send to you for approval.
+- Profile photo and other images: I will search for this and ask for your ok
   
 And in the end you have final approval on what appears on our site.
 
