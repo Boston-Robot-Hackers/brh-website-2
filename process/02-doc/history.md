@@ -4,6 +4,13 @@ Completed-work log. `process/02-doc/current.md`'s `## Open` section is the only
 part that matters for new work; entries move here once done, per
 `.claude/process.md`'s checkpoint step.
 
+## 2026-12-17 (F30 closed, safer deploys)
+
+* Closed F30. The first scheduled deploy succeeded, about six hours after its
+  05:20 UTC slot, and the user checked the airmail row in Safari.
+* `make deploy` lists the changes and asks before it commits and pushes
+  (chore 50).
+
 ## 2026-12-16 (Airmail row polish, images restored)
 
 * The airmail row lines up with the line under "What's New", its stripes are

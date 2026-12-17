@@ -39,19 +39,12 @@ it shows the "Speaker and topic to be announced." default, and "TBD" in
   airmail row on Home.
 * Main meetings are always on the second Thursday of the month.
 
-**F30, next talk in What's New**: built and live. It stays in `notdone/` until
-TF30.5 is confirmed:
+**Old airmail strip design**: an earlier version of F30's row, a strip below the
+photo, is on the local branch `saved/airmail-strip`. Delete it once it's not
+wanted.
 
-* Check that the first scheduled deploy ran (daily at 05:20 UTC, from
-  2026-12-17): `gh run list --event schedule`.
-* The airmail row has only been checked in Chrome. Its crinkled edge is an SVG
-  filter, so look at it in Safari too.
-* An earlier version, a strip below the photo, is on the local branch
-  `saved/airmail-strip`. Delete it once it's not wanted.
-
-**`make deploy` publishes everything**: it runs `git add -A`, so it also commits
-stray or accidental changes. On 2026-12-16 that deleted four images in use. They
-are restored. Not decided: have it show the changes and ask first.
+**Suggested next**: the ROSbot parts list and speaker page fixes below, then the
+tests that overwrite `output/`, then F28.
 
 **New meeting photos not used yet**: commit `d06516b` added 9 photos and 3
 videos to `images/meetings/`, probably for a Dec 10 report. No page uses them.

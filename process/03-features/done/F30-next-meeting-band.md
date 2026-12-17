@@ -1,7 +1,7 @@
 # F30 — Feature the next meeting on the home page
 **Priority**: Medium
 **Date Created:** 2026-12-16
-**Done:** no
+**Done:** yes
 **Tasks File Created:** yes
 **Tests Written:** yes
 **Test Passing:** yes

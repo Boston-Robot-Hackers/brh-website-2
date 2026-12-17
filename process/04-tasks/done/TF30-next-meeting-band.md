@@ -37,11 +37,13 @@
 **Test**: a post whose event date and posted date differ shows the posted one on Home and `whatsnew.html`, and its detail page is unchanged.
 
 ## TF30.5 — Rebuild the site daily
-**Status**: not done
+**Status**: done
 
 **Description**: Add a daily `schedule` to `.github/workflows/deploy.yml`, shortly after midnight Boston time. Set the build's timezone to `America/New_York`, so "today" is right.
 
 **Test**: not feasible locally. After the push, confirm that a manual run succeeds, then that the first scheduled run does.
+
+**Result**: the first scheduled run succeeded on 2026-12-17 (run 50044933267). No manual run was made, since the scheduled one covers it.
 
 ## TF30.6 — Finish the feature's tests
 **Status**: done
