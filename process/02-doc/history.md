@@ -16,6 +16,10 @@ part that matters for new work; entries move here once done, per
   home page title (chore 52).
 * Moved the home page photo directly under the menu bar, with the Join card
   across its bottom edge, and removed the photo's caption (chore 53).
+* Tests no longer write to the real `output/` (chore 54), so there's no need to
+  rebuild after running them.
+* Deleted the local branch `saved/airmail-strip` (was `8fc8ce8`), F30's unused
+  earlier design.
 * Fixed the ROSbot parts list's Build Pack link, and typos there and on the
   speaker FAQ (chore 51).
 

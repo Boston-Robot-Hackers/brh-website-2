@@ -39,11 +39,7 @@ it shows the "Speaker and topic to be announced." default, and "TBD" in
   airmail row on Home.
 * Main meetings are always on the second Thursday of the month.
 
-**Old airmail strip design**: an earlier version of F30's row, a strip below the
-photo, is on the local branch `saved/airmail-strip`. Delete it once it's not
-wanted.
-
-**Suggested next**: stop the tests overwriting `output/`, then F28.
+**Suggested next**: F28 (tidy templates), once the user gives the go.
 
 **New meeting photos not used yet**: commit `d06516b` added 9 photos and 3
 videos to `images/meetings/`, probably for a Dec 10 report. No page uses them.
@@ -64,12 +60,6 @@ in the recommended order:
   and task files are in `notdone/`.
 * Replace inline image styles in content files. F15 is out of date and should be
   rewritten around this. It also removes the `!important` F24 added.
-
-**Tests overwrite local output**: `tests/test_upcoming_talks.py` and
-`tests/test_ical_feed.py` build into the real `output/`, so running the tests
-leaves test data (dated 2026-09-18) in `output/upcoming-talks.txt` and
-`meetings.ics`. Deploys aren't affected, since CI builds without running tests.
-Rebuild after testing locally. Same kind of bug as chore 43; not fixed yet.
 
 **ROSbot session content**: session 1 still has an "Install with xxxx"
 placeholder. Session 3's "By the next meeting" names no tutorial steps yet,

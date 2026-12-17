@@ -1,12 +1,31 @@
 #!/usr/bin/env python3
-# conftest — Shared pytest fixtures (minimal content directory tree)
+# conftest — Shared pytest fixtures (temp build output, minimal content tree)
 # Author: Pito Salas and Claude Code
-# Version: 3
+# Version: 4
 # Created: 2026-09-21
-# Updated: 2026-11-05
+# Updated: 2026-12-17
 # Open Source Under MIT license
 import pytest
 from meeting_fixtures import write_meeting
+
+from build import WebsiteBuilder
+
+
+@pytest.fixture(scope="session", autouse=True)
+def builds_go_to_temp(tmp_path_factory):
+    """Give every WebsiteBuilder its own temp output, so tests can't touch the
+    real output/. Patches the constructor, so it covers tests that build directly."""
+    real_init = WebsiteBuilder.__init__
+
+    def init_with_temp_output(self):
+        real_init(self)
+        self.dist_dir = tmp_path_factory.mktemp("output")
+        self.page_builder.dist_dir = self.dist_dir
+        self.asset_manager.dist_dir = self.dist_dir
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(WebsiteBuilder, "__init__", init_with_temp_output)
+        yield
 
 
 @pytest.fixture

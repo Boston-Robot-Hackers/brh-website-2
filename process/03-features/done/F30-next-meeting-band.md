@@ -32,7 +32,7 @@
 * It lists **the four soonest meetings other than the one in the airmail row**, so the next hands-on meeting leads it.
 * This replaces its 60-day limit, which could leave the rail nearly empty.
 
-**Designs tried first**: a full-width panel, a postcard, and a one-row airmail strip below the photo. The strip is on the local branch `saved/airmail-strip`.
+**Designs tried first**: a full-width panel, a postcard, and a one-row airmail strip below the photo. None were kept; the strip's branch was deleted on 2026-12-17.
 
 **Posted dates on news lists**:
 
