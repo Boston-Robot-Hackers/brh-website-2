@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # page_builder — Page building module for the website builder
 # Author: Pito Salas and Claude Code
-# Version: 6
+# Version: 7
 # Created: 2026-09-21
 # Updated: 2026-12-16
 # Open Source Under MIT license
@@ -265,7 +265,8 @@ class PageBuilder:
         template = self.jinja_env.get_template(
             "components/upcoming-meetings-calendar.html"
         )
-        return template.render(meetings=[self.calendar_card(m) for m in meetings])
+        cards = [self.calendar_card(meeting) for meeting in meetings]
+        return template.render(meetings=cards)
 
     def build_page(self, template_name: str, output_filename: str, **context):
         """Generic method to build a page with given template and context."""

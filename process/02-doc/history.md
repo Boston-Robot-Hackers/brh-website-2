@@ -4,6 +4,22 @@ Completed-work log. `process/02-doc/current.md`'s `## Open` section is the only
 part that matters for new work; entries move here once done, per
 `.claude/process.md`'s checkpoint step.
 
+## 2026-12-16 (F30 next talk in What's New)
+
+* The next talk now leads What's New on Home, as a crinkled airmail row with the
+  speaker's photo as a stamp. It replaces the line of meeting dates above the
+  photo.
+* `speaker_bio` is a new optional field in `content/calendar.yaml`.
+* The Upcoming Meetings rail lists the four soonest other meetings, in place of
+  a 60-day window.
+* News lists show "Posted" dates, matching the order they're sorted in.
+* `deploy.yml` also builds daily, on Boston time, so a past talk drops out
+  without a push.
+* Meeting selection moved to the new `build/next_meetings.py`, which brought
+  `content_manager.py` and `page_builder.py` under 300 lines.
+* A postcard and a strip below the photo were tried first. F30 stays open until
+  the first scheduled deploy is confirmed.
+
 ## 2026-12-16 (February and April speakers)
 
 * Feb 11: Nikhil Rai, "When and why does a robot require a real-time operating

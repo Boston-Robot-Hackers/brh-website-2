@@ -1,6 +1,6 @@
 ---
-version: "1.4"
-generated: "2026-11-05"
+version: "1.5"
+generated: "2026-12-16"
 ---
 
 # content_manager — from Markdown files to structured content
@@ -99,7 +99,7 @@ backed by `calendar_source`:
 flowchart TD
     L["load_meetings()<br/>calendar.yaml, ascending"] --> F["get_future_meetings(today)<br/>date >= today"]
     L --> E["get_calendar_events(duration)<br/>both kinds, past + future"]
-    F --> H["format_future_meetings_section<br/>home page: next 2 meetings"]
+    F --> H["next_meetings.split_home_meetings<br/>home page: next talk + rail"]
     F --> T["get_upcoming_meetings(today)<br/>both kinds, for the text list"]
     P["meeting_page_path()<br/>announcement or calendar anchor"] -.-> T
     P -.-> E
@@ -164,20 +164,19 @@ Per-meeting detail pages are gone, so the anchor is the meeting's only
 address. Having the rule in one place keeps the text list and the `.ics`
 feed pointing at the same URL.
 
-## The home page's meeting line
+## Single files
 
-`format_future_meetings_section` renders the **next two meetings** through
-`components/upcoming-meetings-next.html`. `build_index` passes the result to
-`home-lead.html`, next to the mission text from `content/home.md`.
+`process_single_content_file` renders one Markdown file, such as the mission
+text in `content/home.md`. A missing file raises `FileNotFoundError`, so a page
+can't be published without its text.
 
-- **Why the template owns the layout**: the rule and the line sit in
-  `home-lead.html`, so the Markdown holds only text and no marker to split on.
-- **Missing text fails the build**: `process_single_content_file` raises
-  `FileNotFoundError` when `content/home.md` is absent.
+The home page's meetings aren't rendered here any more. `get_future_meetings`
+supplies them, and `next_meetings` decides where each one goes (see
+`08-next_meetings.md`).
 
 ## Observations and possible improvements
 
-1. **The file is still past the ~300-line guideline** (about 345 lines). The
+1. **The file is just under the ~300-line guideline** (about 290 lines). The
    meeting views (`get_future_meetings` through `get_calendar_events`) could
    move next to `calendar_source` as one meetings module.
 2. **`get_all_content` has a pre-existing `noqa` for branch complexity.** The

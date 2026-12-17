@@ -51,7 +51,7 @@
 **Test**: `uv run pytest` passes in full.
 
 ## TF30.7 — Check it in a browser
-**Status**: not done
+**Status**: done
 
 **Description**: Run the F30 demo at 375px and 1280px, in both themes.
 

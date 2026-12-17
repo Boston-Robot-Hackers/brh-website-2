@@ -1,6 +1,6 @@
 ---
-version: "1.2"
-generated: "2026-10-28"
+version: "1.3"
+generated: "2026-12-16"
 ---
 
 # page_builder — rendering content dicts into HTML
@@ -128,7 +128,8 @@ moment someone views the page.
 
 ### What a card adds
 
-`calendar_card` adds what the template needs to each meeting:
+`calendar_card` adds what the templates need to each meeting. The calendar page,
+the home-page rail and the home page's next-talk row all use it:
 
 - **Links** to the announcement and report, so the template reads
   `meeting.announcement_exists` directly.
@@ -139,18 +140,17 @@ moment someone views the page.
 
 ## The home-page rail
 
-`render_upcoming_meetings_calendar` shows meetings in a **60-day window** from
-today, both kinds, with an announcement link when one resolves. It's a
-sliding-window filter over the meeting list followed by a sort.
+`render_upcoming_meetings_calendar` renders the meetings it's given, in order.
+It used to filter, sort and label them too. Choosing them is now
+`next_meetings`' job, and labels and date formats live in the template.
 
 ## Observations and possible improvements
 
-1. **The file is just past the ~300-line guideline** (about 320 lines, down
-   from 390). Meeting-specific rendering (calendar split, rail, cross-links)
-   could still move to its own module.
-2. **Two "upcoming" definitions exist.** The rail uses a 60-day window here,
-   while `content_manager.get_future_meetings` has no window. That's a real
-   product difference, but the date filtering itself is duplicated.
+1. **Meeting-specific rendering could move out.** The file is now under the
+   ~300-line guideline, but the calendar split and cross-links would sit well
+   beside `next_meetings`.
+2. **"Upcoming" is still worked out twice.** `calendar_sections` filters by date
+   itself, though `content_manager.get_future_meetings` does the same.
 3. **`build_page` and the `.txt`/`.ics` builders overlap.** All three render a
    template with `site` in context and write a file; only the encoding differs.
    An `encoding`/post-process parameter would let the feeds reuse it.

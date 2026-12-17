@@ -1,6 +1,6 @@
 ---
-version: "1.5"
-generated: "2026-11-05"
+version: "1.6"
+generated: "2026-12-16"
 ---
 
 # build — orchestrating the whole site
@@ -20,6 +20,7 @@ flowchart TD
     WB --> J["Jinja environment<br/>+ filters"]
     CM --> NL["news_links"]
     WB --> IF["ical_format"]
+    WB --> NM["next_meetings"]
 ```
 
 ## Setup: paths, config, and Jinja
@@ -78,6 +79,18 @@ page (`projects/...`).
 `parse_learn_sections` is the odd one out: it parses `learn.md` by splitting on
 `---` and matching link lines with regexes, turning a Markdown resource list
 into structured cards with icons chosen by keyword.
+
+### Home: deciding, then rendering
+
+`build_index` shows the split of duties in three steps. `ContentManager` loads
+the future meetings, `next_meetings` picks which go where, and `PageBuilder`
+prepares them for the templates:
+
+```python
+next_main, rail_meetings = split_home_meetings(
+    self.content_manager.get_future_meetings()
+)
+```
 
 ### Standalone pages: a folder instead of a method
 

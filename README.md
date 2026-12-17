@@ -82,7 +82,7 @@ uv run pytest --cov=build
 
 ## Architecture
 
-The build system lives in `build/` and is composed of four modules orchestrated by `WebsiteBuilder` in `build/build.py`:
+The build system lives in `build/` and is composed of these modules, orchestrated by `WebsiteBuilder` in `build/build.py`:
 
 - **`content_manager.py`** — Loads and processes Markdown files using `python-frontmatter` and the `markdown` library (with codehilite, fenced_code, tables, toc extensions). Handles date parsing from frontmatter.
 - **`page_builder.py`** — Renders Jinja2 templates and writes HTML files to `output/`. Handles both listing pages and per-item detail pages (news, projects, members), plus the meetings calendar page.

@@ -1,6 +1,6 @@
 ---
-version: "1.2"
-generated: "2026-11-05"
+version: "1.3"
+generated: "2026-12-16"
 ---
 
 # calendar_source — one YAML file as the meeting schedule
@@ -15,7 +15,7 @@ function, `load_calendar`, that turns it into meeting dicts.
 The file must exist: a missing `calendar.yaml` fails the build, while an
 empty one means "no meetings".
 
-Everything meeting-shaped downstream (the home page's next-meetings line, `upcoming-talks.txt`,
+Everything meeting-shaped downstream (the home page's next-talk row, `upcoming-talks.txt`,
 `meetings.ics`, the calendar page, the home-page rail) reads through this
 loader via `ContentManager.load_meetings`.
 
@@ -23,7 +23,7 @@ loader via `ContentManager.load_meetings`.
 flowchart LR
     Y["content/calendar.yaml"] --> L["load_calendar()"]
     L --> CM["ContentManager.load_meetings()"]
-    CM --> H["home page: next 2 meetings"]
+    CM --> H["home page: next talk"]
     CM --> T["upcoming-talks.txt"]
     CM --> ICS["meetings.ics"]
     CM --> CAL["meetings.html calendar"]
@@ -65,6 +65,13 @@ The minimum entry is just `date` and `kind`, like the hands-on meeting
 above. A TBA talk is the same: with no `speaker`, `topic`, or `text`, it
 picks up the main default "Speaker and topic to be announced." and the rest
 of the pipeline treats it as not announced yet.
+
+A talk can carry three lengths of description, each for a different place:
+
+- `speaker_bio`: a short phrase that follows the speaker's name, for the home
+  page's next-talk row.
+- `blurb`: a sentence about the talk, for the calendar page's cards.
+- `text`: the full version, for the rail and both feeds.
 
 ## Merging: a three-layer lookup
 

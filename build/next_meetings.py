@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # next_meetings — Splits upcoming meetings between the home page's two lists
 # Author: Pito Salas and Claude Code
-# Version: 1
+# Version: 2
 # Created: 2026-12-16
 # Updated: 2026-12-16
 # Open Source Under MIT license
@@ -21,7 +21,12 @@ def split_home_meetings(
 ) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
     """Return (next main meeting or None, rail), given meetings soonest first."""
     next_main = next(
-        (m for m in future_meetings if m["metadata"]["kind"] == "main"), None
+        (
+            meeting
+            for meeting in future_meetings
+            if meeting["metadata"]["kind"] == "main"
+        ),
+        None,
     )
-    rest = [m for m in future_meetings if m is not next_main]
+    rest = [meeting for meeting in future_meetings if meeting is not next_main]
     return next_main, rest[:RAIL_MEETING_COUNT]

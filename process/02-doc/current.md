@@ -35,7 +35,34 @@ it shows the "Speaker and topic to be announced." default, and "TBD" in
   add `speaker`, `topic`, `text`, and `announcement`. Once both `speaker`
   and `topic` are set, `upcoming-talks.txt` names them and `meetings.ics`
   gets a named event.
+* Also add `speaker_bio`, a short phrase that follows the speaker's name in the
+  airmail row on Home.
 * Main meetings are always on the second Thursday of the month.
+
+**F30, next talk in What's New**: built and live. It stays in `notdone/` until
+TF30.5 is confirmed:
+
+* Check that the first scheduled deploy ran (daily at 05:20 UTC, from
+  2026-12-17): `gh run list --event schedule`.
+* The airmail row has only been checked in Chrome. Its crinkled edge is an SVG
+  filter, so look at it in Safari too.
+* An earlier version, a strip below the photo, is on the local branch
+  `saved/airmail-strip`. Delete it once it's not wanted.
+
+**Broken images on three posts**: commit `d06516b` (`make deploy`, 2026-12-16)
+deleted four images that published posts still use. Restore them with
+`git checkout 51d36d5 -- <path>`, or edit the posts:
+
+* `images/meetings/apr4.png` in `content/news/21-april-meeting-summary.md`
+* `images/meetings/hand1.png` and `hand2.png` in
+  `content/news/10-meeting-announcement.md`
+* `images/meetings/skyler2.jpeg` in `content/news/11-fourth-meeting.md`
+
+**New meeting photos not used yet**: the same commit added 9 photos and 3 videos
+to `images/meetings/`, probably for a Dec 10 report. No page uses them.
+
+**Home page ideas not decided**: replace the QR code with a Join button, and drop
+the "Home | Community" line.
 
 **Speaker page follow-ups**: `content/pages/speaker-tips.md` is now an FAQ,
 and these are still open:
@@ -84,14 +111,12 @@ session and resource pages have not.
 
 Known, deliberately-deferred items (not urgent, no ticket filed):
 
-* 3 ruff `DTZ` (naive-datetime) findings, left unfixed: `datetime.now()`
-  and `datetime.min` in `build/content_manager.py`, `date.today()` in
-  `build/page_builder.py`. The site only ever needs one local timezone
+* Ruff `DTZ` (naive-datetime) findings, left unfixed: `datetime.now()`
+  and `datetime.min` in `build/content_manager.py`. The site only ever needs one local timezone
   (the group's own meetup "today"), so naive local dates are correct as
   written — forcing tz-awareness would be a real behavior-risk change with
   no matching `.claude/style_guide.md` rule, not a mechanical lint fix.
-* `build/build.py` (~405 lines), `build/content_manager.py` (~345), and
-  `build/page_builder.py` (~320) are over the style guide's ~300-line
-  guideline. The literate docs' closing observations suggest where to split.
+* `build/build.py` (~405 lines) is over the style guide's ~300-line guideline.
+  Its literate doc's closing observations suggest where to split.
 
 See `process/02-doc/history.md` for the completed-work log.
