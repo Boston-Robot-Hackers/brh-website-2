@@ -10,6 +10,9 @@
 {% block preview_image %}{{ post.image or '' }}{% endblock %}
 
 {% block detail_content %}
+    {% if events and post.id in events %}
+    <script type="application/ld+json">{{ events[post.id]|tojson }}</script>
+    {% endif %}
     <div class="detail-brief-header">
         <p class="label detail-brief-header__kicker">News</p>
         <h1 class="detail-title">{{ post.title }}</h1>

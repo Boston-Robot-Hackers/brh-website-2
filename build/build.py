@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # build — Modular build script for Boston Robot Hackers website
 # Author: Pito Salas and Claude Code
-# Version: 12
+# Version: 13
 # Created: 2026-09-21
 # Updated: 2026-12-17
 # Open Source Under MIT license
@@ -20,6 +20,7 @@ from content_manager import (
     format_long_date,
     parse_date,
 )
+from discovery import announcement_events, build_sitemap
 from ical_format import fold_ics, ics_text
 from jinja2 import Environment, FileSystemLoader
 from next_meetings import split_home_meetings
@@ -149,7 +150,10 @@ class WebsiteBuilder:
         related_reports = self.page_builder.build_related_reports_map(meetings)
 
         self.page_builder.build_detail_pages(
-            posts, self.content_types["news"], related_reports=related_reports
+            posts,
+            self.content_types["news"],
+            related_reports=related_reports,
+            events=announcement_events(self.calendar_events(), posts, self.site_config),
         )
 
         news_content = self.page_builder.render_compact_news_cards(posts)
@@ -334,15 +338,19 @@ class WebsiteBuilder:
             if not self.site_config.get(key):
                 raise ValueError(f"config/site.json is missing {key!r}")
 
-    def build_ical_feed(self, stamp: datetime):
-        """Build meetings.ics, an RFC 5545 feed of all meetings for subscribing."""
+    def calendar_events(self) -> list[dict]:
+        """Every meeting as a calendar event, with the configured duration."""
         self.require_config("title", "site_url", "meeting_duration_minutes")
         minutes = self.site_config["meeting_duration_minutes"]
         if not isinstance(minutes, int) or minutes <= 0:
             raise ValueError(
                 f"meeting_duration_minutes must be a positive integer, got {minutes!r}"
             )
-        events = self.content_manager.get_calendar_events(timedelta(minutes=minutes))
+        return self.content_manager.get_calendar_events(timedelta(minutes=minutes))
+
+    def build_ical_feed(self, stamp: datetime):
+        """Build meetings.ics, an RFC 5545 feed of all meetings for subscribing."""
+        events = self.calendar_events()
         template = self.jinja_env.get_template("pages/meetings.ics")
         text = template.render(site=self.site_config, events=events, stamp=stamp)
         # Bytes, so CRLF line endings survive on every platform.
@@ -394,6 +402,7 @@ class WebsiteBuilder:
         self.build_learn_page()
         self.build_upcoming_talks(date.today())
         self.build_ical_feed(datetime.now(UTC))
+        build_sitemap(self.jinja_env, self.dist_dir, self.site_config["site_url"])
 
         print("Build complete!")
 
