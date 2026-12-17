@@ -97,6 +97,10 @@ are set. The Join card's form is built from both, and Jinja renders a missing
 value as an empty string, so **a typo in config would otherwise publish a Join
 button that goes nowhere**.
 
+`build()` makes the same check, before anything else, for the settings every page
+uses: the site address, description, default photo and meeting place. The first
+three feed the **link preview tags** in `layouts/base.html`.
+
 ### Standalone pages: a folder instead of a method
 
 `build_content_pages` is the one builder that isn't tied to a single page.

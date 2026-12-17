@@ -1,6 +1,6 @@
-<!-- Home page lead block - Full-bleed photo, then the intro (headline/subtitle/
+{# Home page lead block - Full-bleed photo, then the intro (headline/subtitle/
      mission copy/byline) and the Join card, which straddles the photo's edge
-     on wide screens. Home-page-only. -->
+     on wide screens. Home-page-only. #}
 <img class="home-lead__photo" src="images/meetings/meeting1-1.jpg" alt="Boston Robot Hackers members at a monthly meeting">
 <div class="home-lead-row">
     <section class="home-lead">
@@ -8,7 +8,7 @@
         <p class="home-lead__subtitle">{{ site.subtitle }}</p>
         <div class="home-lead__body">{{ mission_content|safe }}</div>
         <p class="home-lead__byline">
-            Meets monthly at <a href="https://www.artisansasylum.com" target="_blank">Artisans Asylum, 96 Holton Street, Allston</a>
+            Meets monthly at <a href="{{ site.meeting_place.url }}" target="_blank">{{ site.meeting_place.name }}</a>
         </p>
     </section>
     {% include 'components/join-card.html' %}

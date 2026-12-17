@@ -1,4 +1,4 @@
-<!-- Meetings calendar page - Main meetings from content/calendar.yaml as cards, upcoming then past. -->
+{# Meetings calendar page - Main meetings from content/calendar.yaml as cards, upcoming then past. #}
 {% extends 'layouts/page.html' %}
 
 {% set current_page = 'meetings' %}
@@ -8,7 +8,7 @@
 
 {% block main_content %}
     <h2 class="section-heading calendar-section-title">Upcoming Meetings
-        <span class="note calendar-section-title__note">All meetings at <a href="https://www.artisansasylum.com" target="_blank">Artisans Asylum, 96 Holton Street, Allston</a></span>
+        <span class="note calendar-section-title__note">All meetings at <a href="{{ site.meeting_place.url }}" target="_blank">{{ site.meeting_place.name }}</a></span>
         <span class="rail-feeds calendar-section-title__feeds">
             <a href="meetings.ics" title="Meetings calendar (iCal) — import or subscribe">Subscribe (iCal)</a>
             <a href="upcoming-talks.txt" title="Upcoming meetings as plain text">TXT</a>

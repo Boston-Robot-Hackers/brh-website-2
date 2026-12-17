@@ -1,6 +1,11 @@
 {
   "title": "Boston Robot Hackers",
   "site_url": "https://bostonrobothackers.com",
+  "description": "Boston Robot Hackers is a community-driven organization dedicated to fostering innovation, learning, and collaboration in the field of robotics.",
+  "meeting_place": {
+    "name": "Artisans Asylum, 96 Holton Street, Allston",
+    "url": "https://www.artisansasylum.com"
+  },
   "registration_url": "https://brh.eventbrite.com",
   "meeting_duration_minutes": 120,
   "subtitle": "CONNECT * LEARN * BUILD",

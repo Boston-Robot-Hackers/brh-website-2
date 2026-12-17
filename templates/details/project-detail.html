@@ -1,4 +1,4 @@
-<!-- Project detail page - Two-column "technical brief" layout: compact header, existing meta/members block, article body plus a real table-of-contents sidebar built from the project's own headings. -->
+{# Project detail page - Two-column "technical brief" layout: compact header, existing meta/members block, article body plus a real table-of-contents sidebar built from the project's own headings. #}
 {% extends 'layouts/detail.html' %}
 
 {% set current_page = 'projects' %}
@@ -6,6 +6,8 @@
 {% set back_text = 'Back to Projects' %}
 
 {% block title %}{{ project.title }} - {{ site.title }}{% endblock %}
+{% block description %}{{ project.excerpt or '' }}{% endblock %}
+{% block preview_image %}{{ project.image or '' }}{% endblock %}
 
 {% block detail_content %}
     <div class="detail-brief-header">

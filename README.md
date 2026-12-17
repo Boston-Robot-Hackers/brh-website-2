@@ -132,7 +132,7 @@ Jinja2 templates in `templates/`:
 
 ## Configuration
 
-`config/site.json` — Site-wide text strings (title, section titles, button labels, footer text), plus `site_url` and `meeting_duration_minutes` (used by `upcoming-talks.txt` and `meetings.ics`). `registration_url` is still set but no template uses it any more. Available in all templates as the `site` context variable.
+`config/site.json` — Site-wide text strings (title, section titles, button labels, footer text), plus `site_url` and `meeting_duration_minutes` (used by `upcoming-talks.txt` and `meetings.ics`). `description` and `default_banner_image` are what link previews show for pages without their own text or image. `meeting_place` is the address shown on Home and Meetings, `registration_url` is the Register button's link, and `signup_form_url` and `signup_email_field` drive the Join card. Available in all templates as the `site` context variable.
 
 ## Deployment
 

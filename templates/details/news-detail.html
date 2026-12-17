@@ -1,4 +1,4 @@
-<!-- News detail page - Two-column "technical brief" layout: compact header, article body plus a real table-of-contents sidebar built from the post's own headings. -->
+{# News detail page - Two-column "technical brief" layout: compact header, article body plus a real table-of-contents sidebar built from the post's own headings. #}
 {% extends 'layouts/detail.html' %}
 
 {% set current_page = 'news' %}
@@ -6,6 +6,8 @@
 {% set back_text = 'Back to What\'s New' %}
 
 {% block title %}{{ post.title }} - {{ site.title }}{% endblock %}
+{% block description %}{{ post.excerpt or '' }}{% endblock %}
+{% block preview_image %}{{ post.image or '' }}{% endblock %}
 
 {% block detail_content %}
     <div class="detail-brief-header">

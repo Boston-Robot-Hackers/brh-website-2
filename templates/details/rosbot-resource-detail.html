@@ -1,4 +1,4 @@
-<!-- Build-A-ROSBot resource page - One content/rosbot/resources/<slug>.md. Reusable by every resource. -->
+{# Build-A-ROSBot resource page - One content/rosbot/resources/<slug>.md. Reusable by every resource. #}
 {% extends 'layouts/detail.html' %}
 
 {% set current_page = 'rosbot' %}
@@ -6,6 +6,7 @@
 {% set back_text = 'Back to Build-A-ROSBot' %}
 
 {% block title %}{{ page.title }} - {{ site.title }}{% endblock %}
+{% block description %}{{ page.metadata.summary or '' }}{% endblock %}
 
 {% block detail_content %}
     <div class="detail-brief-header">

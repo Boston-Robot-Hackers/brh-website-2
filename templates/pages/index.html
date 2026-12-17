@@ -1,4 +1,4 @@
-<!-- Home page template - Main landing page with news and projects sections. Not reusable. -->
+{# Home page template - Main landing page with news and projects sections. Not reusable. #}
 {% extends 'layouts/home.html' %}
 
 {% set current_page = 'home' %}
@@ -27,7 +27,7 @@
                         <a href="meetings.ics" title="Meetings calendar (iCal) — import or subscribe">iCal</a>
                     </span>
                 </h2>
-                <p class="note rail-note">All meetings at <a href="https://www.artisansasylum.com" target="_blank">Artisans Asylum, 96 Holton Street, Allston</a></p>
+                <p class="note rail-note">All meetings at <a href="{{ site.meeting_place.url }}" target="_blank">{{ site.meeting_place.name }}</a></p>
                 {{ meetings_content }}
             </div>
 

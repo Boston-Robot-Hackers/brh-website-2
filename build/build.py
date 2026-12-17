@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # build — Modular build script for Boston Robot Hackers website
 # Author: Pito Salas and Claude Code
-# Version: 11
+# Version: 12
 # Created: 2026-09-21
 # Updated: 2026-12-17
 # Open Source Under MIT license
@@ -366,6 +366,11 @@ class WebsiteBuilder:
         """Main build function."""
         print("Building Boston Robot Hackers website...")
         print("Using modular design")
+
+        # Every page uses these, and Jinja would render a missing one as nothing
+        self.require_config(
+            "site_url", "description", "default_banner_image", "meeting_place"
+        )
 
         # Clean output directory for fresh build
         self.asset_manager.clean_output_directory()

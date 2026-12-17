@@ -39,7 +39,13 @@ it shows the "Speaker and topic to be announced." default, and "TBD" in
   airmail row on Home.
 * Main meetings are always on the second Thursday of the month.
 
-**Suggested next**: F28 (tidy templates), once the user gives the go.
+**F28, link previews**: built, with tests passing. It was cut down from "tidy
+templates" on 2026-12-17. It stays in `notdone/` until TF28.6: once it's
+deployed, paste a talk's link into Slack or Messages and check the preview.
+
+**Very large images**: `images/projects/dome.png` is 18 MB and
+`roombacreate.png` is 6 MB. They load slowly, and some apps may skip them in
+link previews.
 
 **New meeting photos not used yet**: commit `d06516b` added 9 photos and 3
 videos to `images/meetings/`, probably for a Dec 10 report. No page uses them.
@@ -53,11 +59,8 @@ CI/local build invocation), F14 (reduce page-builder boilerplate), F15
 (remove inline styles), F16 (robust root-dir detection). None has a task
 file yet.
 
-**HTML and CSS cleanup**: what remains from the 2026-11-05 audit,
-in the recommended order:
+**HTML and CSS cleanup**: what remains from the 2026-11-05 audit:
 
-* Tidy templates: planned as F28, parked and awaiting the user's go. Its feature
-  and task files are in `notdone/`.
 * Replace inline image styles in content files. F15 is out of date and should be
   rewritten around this. It also removes the `!important` F24 added.
 

@@ -1,4 +1,4 @@
-<!-- Base layout template - Main HTML structure with navigation, banner, footer. Reusable by all pages. -->
+{# Base layout template - Main HTML structure with navigation, banner, footer. Reusable by all pages. -#}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,6 +14,16 @@
     <script defer src="https://cloud.umami.is/script.js" data-website-id="b8636639-c5bd-49a4-b75e-944066c5bab6"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}{{ site.title }}{% endblock %}</title>
+    {# What link previews and search engines show. Detail pages fill in the two blocks; an empty one uses the site's. #}
+    {% set page_description %}{% block description %}{% endblock %}{% endset %}
+    {% set page_image %}{% block preview_image %}{% endblock %}{% endset %}
+    {% set description = page_description|striptags|truncate(200) or site.description %}
+    <meta name="description" content="{{ description|e }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.title|e }}">
+    <meta property="og:title" content="{{ self.title()|striptags|e }}">
+    <meta property="og:description" content="{{ description|e }}">
+    <meta property="og:image" content="{{ site.site_url }}/{{ page_image|trim or site.default_banner_image }}">
     {% include 'components/head.html' %}
 </head>
 <body>

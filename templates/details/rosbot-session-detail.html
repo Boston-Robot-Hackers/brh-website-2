@@ -1,4 +1,4 @@
-<!-- Build-A-ROSBot session page - One content/rosbot/sessions/<slug>.md, with previous/next session links. Reusable by every session. -->
+{# Build-A-ROSBot session page - One content/rosbot/sessions/<slug>.md, with previous/next session links. Reusable by every session. #}
 {% extends 'layouts/detail.html' %}
 
 {% set current_page = 'rosbot' %}
@@ -6,6 +6,7 @@
 {% set back_text = 'Back to Build-A-ROSBot' %}
 
 {% block title %}Session {{ page.metadata.session }}: {{ page.title }} - {{ site.title }}{% endblock %}
+{% block description %}{{ page.metadata.summary or '' }}{% endblock %}
 
 {% block detail_content %}
     <div class="detail-brief-header">

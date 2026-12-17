@@ -1,4 +1,4 @@
-<!-- Member detail page - Full member profile with skills, links, and bio. Reusable template pattern for any member. -->
+{# Member detail page - Full member profile with skills, links, and bio. Reusable template pattern for any member. #}
 {% extends 'layouts/detail.html' %}
 
 {% set current_page = 'members' %}
@@ -6,6 +6,8 @@
 {% set back_text = 'Back to Members' %}
 
 {% block title %}{{ member.title }} - {{ site.title }}{% endblock %}
+{% block description %}{{ member.title }}, a member of {{ site.title }}{% endblock %}
+{% block preview_image %}{{ member.metadata.image or '' }}{% endblock %}
 
 {% block detail_content %}
     <article class="detail-article member-detail">
