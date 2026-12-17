@@ -4,6 +4,13 @@ Completed-work log. `process/02-doc/current.md`'s `## Open` section is the only
 part that matters for new work; entries move here once done, per
 `.claude/process.md`'s checkpoint step.
 
+## 2026-12-17 (old branches deleted)
+
+* Only `main` is left on GitHub. Two deleted branches held unmerged work:
+  `factory/bootstrap` (18b4c07, an unattended "software factory") and
+  `copilot/code-review-rules-correction` (71ec53d, a February refactor, pull
+  request 8).
+
 ## 2026-12-17 (F28 link previews)
 
 * Every page has a description and a preview title and image, so shared links

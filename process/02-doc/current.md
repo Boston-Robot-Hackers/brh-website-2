@@ -42,14 +42,6 @@ it shows the "Speaker and topic to be announced." default, and "TBD" in
 **Suggested next**: headshots and descriptions for the Feb 11 and Apr 8 talks
 (above), then real descriptions for the images still called "Sample image".
 
-**Old GitHub branches**: two hold work that isn't on `main`, so the user has to
-decide whether to delete them:
-
-* `factory/bootstrap` (18b4c07): an unattended "software factory" for content
-  and refactors.
-* `copilot/code-review-rules-correction` (71ec53d): a February refactor, with
-  pull request 8 still open.
-
 **New meeting photos not used yet**: commit `d06516b` added 9 photos and 3
 videos to `images/meetings/`, probably for a Dec 10 report. No page uses them.
 
