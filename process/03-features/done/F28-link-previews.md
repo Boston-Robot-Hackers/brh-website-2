@@ -1,7 +1,7 @@
 # F28 — Link previews, one meeting address, no shipped comments
 **Priority**: Medium
 **Date Created:** 2026-11-05
-**Done:** no
+**Done:** yes
 **Tasks File Created:** yes
 **Tests Written:** yes
 **Test Passing:** yes

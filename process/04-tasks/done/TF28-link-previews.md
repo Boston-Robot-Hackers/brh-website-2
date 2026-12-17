@@ -44,8 +44,10 @@
 **Test**: the only differences are the new tags in `<head>`.
 
 ## TF28.6 — Check a live preview
-**Status**: not done
+**Status**: done
 
 **Description**: After deploying, run the F28 demo.
 
 **Test**: not feasible to automate, so the user signs off.
+
+**Result**: on 2026-12-17 the user pasted the January 14 talk's link into Messages, and the preview worked.

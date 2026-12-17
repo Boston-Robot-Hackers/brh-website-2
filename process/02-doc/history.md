@@ -4,6 +4,14 @@ Completed-work log. `process/02-doc/current.md`'s `## Open` section is the only
 part that matters for new work; entries move here once done, per
 `.claude/process.md`'s checkpoint step.
 
+## 2026-12-17 (F28 link previews)
+
+* Every page has a description and a preview title and image, so shared links
+  show a summary and photo. The user checked one in Messages.
+* The meeting address is one setting, `meeting_place` in `config/site.json`, and
+  template comments no longer ship in pages.
+* F28 was cut down from "tidy templates". The feature file lists what was dropped.
+
 ## 2026-12-17 (F32 sitemap and event data)
 
 * The build writes `sitemap.xml` and `robots.txt`, and puts schema.org event data
