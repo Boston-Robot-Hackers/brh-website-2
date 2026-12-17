@@ -49,6 +49,10 @@ TF30.5 is confirmed:
 * An earlier version, a strip below the photo, is on the local branch
   `saved/airmail-strip`. Delete it once it's not wanted.
 
+**`make deploy` publishes everything**: it runs `git add -A`, so it also commits
+stray or accidental changes. On 2026-12-16 that deleted four images in use. They
+are restored. Not decided: have it show the changes and ask first.
+
 **New meeting photos not used yet**: commit `d06516b` added 9 photos and 3
 videos to `images/meetings/`, probably for a Dec 10 report. No page uses them.
 

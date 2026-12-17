@@ -4,6 +4,16 @@ Completed-work log. `process/02-doc/current.md`'s `## Open` section is the only
 part that matters for new work; entries move here once done, per
 `.claude/process.md`'s checkpoint step.
 
+## 2026-12-16 (Airmail row polish, images restored)
+
+* The airmail row lines up with the line under "What's New", its stripes are
+  thinner, and the date matches the title's size and color.
+* Restored `apr4.png`, `hand1.png`, `hand2.png` and `skyler2.jpeg` in
+  `images/meetings/`. They were deleted by accident and published by
+  `make deploy`, which broke images on three posts.
+* The user reworded the join link in `content/home.md` to "→→JOIN BOSTON ROBOT
+  HACKERS".
+
 ## 2026-12-16 (F30 next talk in What's New)
 
 * The next talk now leads What's New on Home, as a crinkled airmail row with the
