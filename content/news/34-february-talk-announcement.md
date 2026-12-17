@@ -2,6 +2,7 @@
 date: 2027-02-11
 excerpt: Nikhil Rai leads global product and industry marketing for QNX's foundational products and industrial automation business, and brings more than 18 years in embedded systems.
 highlight: true
+image: images/news/qnx-dashboard.jpeg
 published_date: '2026-12-16'
 title: "February 11: Nikhil Rai: When and why does a robot require a real-time operating system?"
 type: news

@@ -9,6 +9,8 @@ part that matters for new work; entries move here once done, per
 * Feb 11: Nikhil Rai, "When and why does a robot require a real-time operating
   system?". Apr 8: Bruce Blumberg, "Topics in Robotics".
 * Each has a calendar entry and an announcement page with the full bio.
+* Nikhil's announcement uses `images/news/qnx-dashboard.jpeg`, a screenshot
+  the user supplied.
 * Added the April main meeting and the April 7 hands-on meeting to
   `content/calendar.yaml`.
 * Dropped the Nov 11 and Dec 10 reminders from `current.md`, since both

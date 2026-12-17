@@ -22,7 +22,8 @@ and Bruce Blumberg ("Topics in Robotics"), in
 `content/news/34-february-talk-announcement.md` and
 `content/news/35-april-talk-announcement.md`. Both still need:
 
-* A headshot (`image`). They are the only news posts without one.
+* A headshot. Nikhil's page uses a car dashboard photo
+  (`images/news/qnx-dashboard.jpeg`), and Bruce's has no image at all.
 * A talk description, in place of "More details about this talk to come."
 * Lightning talks, now TBD.
 
