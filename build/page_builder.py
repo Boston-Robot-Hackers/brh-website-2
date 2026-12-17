@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # page_builder — Page building module for the website builder
 # Author: Pito Salas and Claude Code
-# Version: 5
+# Version: 6
 # Created: 2026-09-21
-# Updated: 2026-11-05
+# Updated: 2026-12-16
 # Open Source Under MIT license
 """Handles template rendering and page generation."""
 
 import contextlib
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -173,8 +173,6 @@ class PageBuilder:
             else:
                 # Template expects flat properties (e.g., title)
                 context = {**item, **extra_context}
-                if item.get("date"):
-                    context["formatted_date"] = self.format_date(item["date"])
 
             card_html = template.render(**context)
             cards_html.append(card_html)
@@ -263,62 +261,11 @@ class PageBuilder:
         }
 
     def render_upcoming_meetings_calendar(self, meetings: list[dict]) -> str:
-        """Render upcoming meetings in calendar format for home page."""
-        if not meetings:
-            return ""
-
-        today = date.today()
-        latest_date = today + timedelta(days=60)
-        upcoming = []
-
-        # Filter and format meetings
-        for meeting in meetings:
-            parsed = parse_date(meeting["metadata"].get("date"))
-            if parsed is None:
-                continue
-            date_obj = parsed.date()
-
-            if date_obj < today or date_obj > latest_date:
-                continue
-
-            # Determine meeting type label
-            if meeting["metadata"]["kind"] == "handson":
-                type_label = "Hands-On Meeting"
-            else:
-                type_label = "Main Meeting"
-
-            # Build announcement URL if it resolves to a real news item
-            ann_html, ann_exists = self.news_html_name(
-                meeting["metadata"].get("announcement")
-            )
-            announcement_url = f"news/{ann_html}" if ann_exists else ""
-
-            # Format for template
-            upcoming.append(
-                {
-                    "date_obj": date_obj,
-                    "day": date_obj.strftime("%d"),
-                    "month_abbr": date_obj.strftime("%b"),
-                    "year": date_obj.strftime("%Y"),
-                    "time": meeting["metadata"].get("time", ""),
-                    "type_label": type_label,
-                    "text": meeting["metadata"].get("text", ""),
-                    "announcement_url": announcement_url,
-                }
-            )
-
-        # Sort by date
-        upcoming.sort(key=lambda x: x["date_obj"])
-
-        # Return empty string if no meetings passed the filter
-        if not upcoming:
-            return ""
-
-        # Render template
+        """Render the home page rail, listing the given meetings in order."""
         template = self.jinja_env.get_template(
             "components/upcoming-meetings-calendar.html"
         )
-        return template.render(meetings=upcoming)
+        return template.render(meetings=[self.calendar_card(m) for m in meetings])
 
     def build_page(self, template_name: str, output_filename: str, **context):
         """Generic method to build a page with given template and context."""

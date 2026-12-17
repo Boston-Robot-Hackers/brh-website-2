@@ -1,17 +1,15 @@
 <!-- Upcoming meetings rail - Option D rail-item display for home page -->
 <div class="upcoming-meetings-calendar">
-    {% if meetings %}
     {% for meeting in meetings %}
     <div class="rail-item">
-        <p class="label">{{ meeting.type_label }}</p>
-        <p class="rail-item__date">{% if meeting.announcement_url %}<a class="rail-item__link" href="{{ meeting.announcement_url }}">{% endif %}{{ meeting.month_abbr }} {{ meeting.day }}, {{ meeting.year }} &middot; {{ meeting.time }}{% if meeting.announcement_url %}</a>{% endif %}</p>
-        {% if meeting.text %}
-        <p class="note rail-item__blurb">{{ meeting.text }}</p>
+        <p class="label">{{ 'Hands-On Meeting' if meeting.metadata.kind == 'handson' else 'Main Meeting' }}</p>
+        <p class="rail-item__date">{% if meeting.announcement_exists %}<a class="rail-item__link" href="news/{{ meeting.announcement_html }}">{% endif %}{{ meeting.date_obj.strftime('%b %d, %Y') }} &middot; {{ meeting.metadata.time }}{% if meeting.announcement_exists %}</a>{% endif %}</p>
+        {% if meeting.metadata.text %}
+        <p class="note rail-item__blurb">{{ meeting.metadata.text }}</p>
         {% endif %}
     </div>
+    {% else %}
+    <p class="note rail-item__blurb">No more meetings scheduled yet. Check back soon!</p>
     {% endfor %}
     <a href="meetings.html" class="btn-outline">view all meetings</a>
-    {% else %}
-    <p class="note rail-item__blurb">No upcoming meetings scheduled. Check back soon!</p>
-    {% endif %}
 </div>

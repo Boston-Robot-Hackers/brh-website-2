@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # test_css_structure — Locks in the CSS scales, shared styles and four-file split
 # Author: Pito Salas and Claude Code
-# Version: 2
+# Version: 3
 # Created: 2026-11-05
-# Updated: 2026-11-05
+# Updated: 2026-12-16
 # Open Source Under MIT license
 import re
 from pathlib import Path
@@ -111,10 +111,10 @@ def test_one_muted_grey():
 
 
 def test_buttons_share_size_and_type():
-    shared = rule_body(css("components.css"), ".btn-outline,\n.btn-slides")
+    shared = rule_body(css("components.css"), ".btn-outline,\n.btn-solid")
     assert "padding" in shared
     assert "font-size" in shared
-    for selector in [".btn-outline", ".btn-slides"]:
+    for selector in [".btn-outline", ".btn-solid"]:
         body = rule_body(css("components.css"), selector)
         assert "padding" not in body
         assert "font-size" not in body

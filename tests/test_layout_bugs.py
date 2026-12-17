@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # test_layout_bugs — Guards the F24 fixes for phone layout, contrast and keyboard access
 # Author: Pito Salas and Claude Code
-# Version: 3
+# Version: 4
 # Created: 2026-11-05
-# Updated: 2026-11-05
+# Updated: 2026-12-16
 # Open Source Under MIT license
 import re
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -152,13 +153,9 @@ def test_row_without_announcement_has_no_link():
     html = env.get_template("components/upcoming-meetings-calendar.html").render(
         meetings=[
             {
-                "type_label": "Main Meeting",
-                "month_abbr": "Jan",
-                "day": 14,
-                "year": 2027,
-                "time": "7:00pm",
-                "text": "",
-                "announcement_url": "",
+                "date_obj": date(2027, 1, 14),
+                "metadata": {"kind": "main", "time": "7:00pm"},
+                "announcement_exists": False,
             }
         ]
     )

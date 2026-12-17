@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [ main ]
   workflow_dispatch: # Allow manual triggering
+  schedule:
+    # Daily, just after midnight in Boston (times are UTC), so the home page
+    # moves on once a meeting has passed
+    - cron: '20 5 * * *'
 
 permissions:
   contents: read
@@ -32,6 +36,8 @@ jobs:
       run: uv python install 3.12
 
     - name: Build website
+      env:
+        TZ: America/New_York # "today" decides which meetings are upcoming
       run: |
          cd build
          uv sync

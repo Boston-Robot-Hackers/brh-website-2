@@ -91,10 +91,6 @@
   line-height: 1.4;
 }
 
-.home-lead__body strong {
-  color: var(--primary);
-}
-
 .home-lead__byline {
   font-size: var(--fs-sm);
   color: var(--text-muted);
@@ -118,6 +114,101 @@
   color: var(--text-muted);
   margin-top: 0.5rem;
   padding: 0 1.5rem;
+}
+
+/* ---- The next talk, an airmail row leading Home's What's New list. Its
+ * paper colors are in base.css. The side margins cancel its padding, so its
+ * text lines up with the rows below. ---- */
+.next-meeting {
+  position: relative;
+  display: grid;
+  grid-template-columns: 130px 1fr auto auto;
+  align-items: center;
+  gap: 1.1rem;
+  margin: 0 -1.4rem 0.5rem;
+  padding: 1.3rem 1.4rem;
+  color: var(--text);
+  isolation: isolate;
+}
+
+/* The paper, on its own layer so the crinkle filter (an SVG filter in the
+ * template) roughens its edge and stripes but not the text. */
+.next-meeting::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 9px solid transparent;
+  background:
+    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+    repeating-linear-gradient(
+      -45deg,
+      var(--primary) 0 14px,
+      var(--bg-card) 14px 28px,
+      var(--airmail-blue) 28px 42px,
+      var(--bg-card) 42px 56px
+    ) border-box;
+  filter: url(#crinkle) drop-shadow(0 4px 8px rgb(0 0 0 / 0.3));
+}
+
+/* Out of the grid; hiding it with display would turn the filter off */
+.next-meeting__filter {
+  position: absolute;
+}
+
+.next-meeting__heading {
+  margin: 0;
+  color: var(--primary);
+  font-size: clamp(1.9rem, 3vw, 2.1rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Perforated edge: paper-colored dots, 10px apart, punched along a white
+ * border. The size must stay a multiple of 10px so the dots meet the
+ * corners, and the padding under 7px so only the edge row shows. */
+.next-meeting__stamp {
+  width: 80px;
+  height: 90px;
+  padding: 6px;
+  background: radial-gradient(circle, var(--bg-card) 3.5px, transparent 4px) -5px -5px / 10px 10px #ffffff;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.35));
+  transform: rotate(2deg);
+}
+
+.next-meeting__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 620px) {
+  .next-meeting {
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem 1rem;
+    margin: 0 -0.75rem 0.5rem;
+  }
+
+  .next-meeting__heading {
+    text-align: left;
+  }
+
+  .next-meeting__stamp {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .next-meeting__body {
+    grid-column: 1 / -1;
+  }
+
+  .next-meeting__register {
+    justify-self: start;
+  }
 }
 
 /* ---- Learn page cards ---- */

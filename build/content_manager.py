@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # content_manager — Content management module for the website builder
 # Author: Pito Salas and Claude Code
-# Version: 6
+# Version: 7
 # Created: 2026-09-21
-# Updated: 2026-11-05
+# Updated: 2026-12-16
 # Open Source Under MIT license
 """Handles loading and processing of markdown content."""
 
@@ -281,34 +281,6 @@ class ContentManager:
                 }
             )
         return events
-
-    def format_future_meetings_section(self, meetings: list[dict[str, Any]]) -> str:
-        """Render the 2 nearest future meetings for the home page."""
-        # Only show the 2 nearest meetings
-        context_meetings = []
-        for meeting in meetings[:2]:
-            metadata = meeting["metadata"]
-
-            is_handson = metadata["kind"] == "handson"
-            label = "Next Hands-On Meeting" if is_handson else "Next Main Meeting"
-
-            parsed = parse_date(metadata.get("date"))
-            date = parsed.strftime("%B %d, %Y") if parsed else ""
-            time = metadata.get("time", "")
-            datetime_str = f"{date} at {time}" if date and time else date or time or ""
-
-            html, exists = self.resolve_news_html(metadata.get("announcement", ""))
-
-            context_meetings.append(
-                {
-                    "label": label,
-                    "datetime_str": datetime_str,
-                    "url": f"news/{html}" if exists else "",
-                }
-            )
-
-        template = self.jinja_env.get_template("components/upcoming-meetings-next.html")
-        return template.render(meetings=context_meetings)
 
     def process_single_content_file(self, filename: str) -> str:
         """Process a single content file and return HTML content."""

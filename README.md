@@ -47,6 +47,7 @@ uv run pytest --cov=build
 │   ├── content_manager.py  # Loads/processes Markdown content
 │   ├── page_builder.py     # Renders Jinja2 templates to HTML
 │   ├── asset_manager.py    # Copies static assets, generates CSS
+│   ├── next_meetings.py    # Picks which upcoming meetings Home shows, and where
 │   ├── news_links.py       # Shared announcement/report link resolution
 │   ├── calendar_source.py  # Loads the meeting schedule from calendar.yaml
 │   └── ical_format.py      # RFC 5545 escaping/folding for meetings.ics
@@ -83,9 +84,10 @@ uv run pytest --cov=build
 
 The build system lives in `build/` and is composed of four modules orchestrated by `WebsiteBuilder` in `build/build.py`:
 
-- **`content_manager.py`** — Loads and processes Markdown files using `python-frontmatter` and the `markdown` library (with codehilite, fenced_code, tables, toc extensions). Handles date parsing from frontmatter. Renders the home page's line of upcoming meeting dates.
+- **`content_manager.py`** — Loads and processes Markdown files using `python-frontmatter` and the `markdown` library (with codehilite, fenced_code, tables, toc extensions). Handles date parsing from frontmatter.
 - **`page_builder.py`** — Renders Jinja2 templates and writes HTML files to `output/`. Handles both listing pages and per-item detail pages (news, projects, members), plus the meetings calendar page.
 - **`asset_manager.py`** — Copies static assets (CSS, images, scripts) to `output/` and generates Pygments syntax highlighting CSS.
+- **`next_meetings.py`** — Picks the next main meeting, which leads What's New on the home page, and the four soonest others for the Upcoming Meetings rail.
 - **`news_links.py`** — Resolves a meeting's `announcement`/`report` references (or a news item's own `slug`) to the news item's actual output filename, shared by both `content_manager.py` and `page_builder.py` via the `NewsResolver` class.
 - **`ical_format.py`** — Meeting-time parsing plus iCalendar text escaping, CRLF line endings, and 75-octet line folding for `output/meetings.ics`.
 
@@ -112,7 +114,7 @@ Any content item (news, project, or member) can also set `banner_image`, `banner
 Every meeting lives in one file, which feeds the meetings calendar page, the home page's upcoming meetings, `upcoming-talks.txt`, and `meetings.ics`.
 
 * `defaults` holds `location` plus per-kind (`main`, `handson`) fields such as `time` and `text`; any entry field left out falls back to these.
-* Each entry under `meetings` needs only `date` (ISO `YYYY-MM-DD`) and `kind` (`main` or `handson`). Optional fields: `speaker`, `topic`, `text`, `blurb` (about 120 characters, what the talk is about, shown on the meetings page's card instead of `text`), `time`, `location`, `announcement` (filename of the linked news post), `report` (filename of the follow-up news post).
+* Each entry under `meetings` needs only `date` (ISO `YYYY-MM-DD`) and `kind` (`main` or `handson`). Optional fields: `speaker`, `speaker_bio` (one short phrase that follows the name after a comma, shown with the next talk on the home page), `topic`, `text`, `blurb` (about 120 characters, what the talk is about, shown on the meetings page's card instead of `text`), `time`, `location`, `announcement` (filename of the linked news post), `report` (filename of the follow-up news post).
 * `upcoming-talks.txt` lists every meeting from the build date on, both kinds. A main meeting shows its speaker and topic once both are set, else "TBD"; both are also needed for a named event in `meetings.ics`.
 * `id` is optional for new meetings (derived as `<date>-<kind>`). Existing ids must never change: each is the meeting's `meetings.ics` event UID and its `meetings.html#<id>` anchor.
 * An unknown key, bad `kind`, bad date, or duplicate id fails the build, naming the entry.
@@ -124,7 +126,7 @@ Every meeting lives in one file, which feeds the meetings calendar page, the hom
 Jinja2 templates in `templates/`:
 - `layouts/` — `base.html`, `home.html`, `page.html`, `detail.html`
 - `pages/` — One template per page (`index.html`, `about.html`, `members.html`, `projects.html`, `whatsnew.html`, `meetings.html`, `learn.html`)
-- `components/` — Reusable partials (`head.html`, `navigation.html`, `home-lead.html`, `footer.html`, `banner.html`, `icons.html`, `upcoming-meetings-calendar.html`, `upcoming-meetings-next.html`, `calendar-entry.html`)
+- `components/` — Reusable partials (`head.html`, `navigation.html`, `home-lead.html`, `footer.html`, `banner.html`, `icons.html`, `upcoming-meetings-calendar.html`, `next-meeting.html`, `calendar-entry.html`)
 - `cards/` — Card components for listings
 - `details/` — Detail page templates for individual items
 

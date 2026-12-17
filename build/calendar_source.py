@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # calendar_source — Load the meeting schedule from content/calendar.yaml
 # Author: Pito Salas and Claude Code
-# Version: 3
+# Version: 4
 # Created: 2026-10-28
-# Updated: 2026-11-05
+# Updated: 2026-12-16
 # Open Source Under MIT license
 """The single source of truth for the meeting schedule.
 
@@ -30,6 +30,7 @@ DEFAULTABLE_FIELDS = {
     "text",
     "blurb",
     "speaker",
+    "speaker_bio",
     "topic",
     "announcement",
     "report",

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # build — Modular build script for Boston Robot Hackers website
 # Author: Pito Salas and Claude Code
-# Version: 9
+# Version: 10
 # Created: 2026-09-21
-# Updated: 2026-11-05
+# Updated: 2026-12-16
 # Open Source Under MIT license
 """Split into focused modules for better maintainability."""
 
@@ -22,6 +22,7 @@ from content_manager import (
 )
 from ical_format import fold_ics, ics_text
 from jinja2 import Environment, FileSystemLoader
+from next_meetings import split_home_meetings
 from page_builder import PageBuilder
 from rosbot_builder import RosbotSection
 
@@ -114,23 +115,24 @@ class WebsiteBuilder:
         """Build the main index.html file."""
         news_content = self.build_whatsnew()
         mission_content = self.content_manager.process_single_content_file("home.md")
-        next_meetings = self.content_manager.format_future_meetings_section(
+        next_main, rail_meetings = split_home_meetings(
             self.content_manager.get_future_meetings()
         )
 
         projects = self.content_manager.get_all_content(self.content_types["projects"])
         projects_content = self.page_builder.render_project_cards_for_home(projects)
 
-        # Add upcoming meetings in calendar format for front page
-        meetings = self.content_manager.load_meetings()
-        meetings_content = self.page_builder.render_upcoming_meetings_calendar(meetings)
+        meetings_content = self.page_builder.render_upcoming_meetings_calendar(
+            rail_meetings
+        )
+        next_meeting = self.page_builder.calendar_card(next_main) if next_main else None
 
         output_file = self.page_builder.build_page(
             "pages/index.html",
             "index.html",
             news_content=news_content,
             mission_content=mission_content,
-            next_meetings=next_meetings,
+            next_meeting=next_meeting,
             projects_content=projects_content,
             meetings_content=meetings_content,
         )

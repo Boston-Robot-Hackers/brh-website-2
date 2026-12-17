@@ -1,0 +1,28 @@
+{# The next talk, as an airmail row at the top of Home's What's New list. Uses
+   the list's own columns and text styles, so it lines up with the rows below. #}
+{% set talk = next_meeting.metadata %}
+{% set topic = talk.topic or ('Topic' if talk.speaker else 'Speaker') ~ ' to be announced' %}
+<article class="next-meeting">
+    <svg class="next-meeting__filter" width="0" height="0" aria-hidden="true">
+        <filter id="crinkle">
+            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/>
+            <feDisplacementMap in="SourceGraphic" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </svg>
+    <p class="next-meeting__heading">Next Meeting</p>
+    <div class="next-meeting__body">
+        <p class="label story-row__meta">{{ next_meeting.date_obj.strftime('%A, %B') }} {{ next_meeting.date_obj.day }} &middot; {{ talk.time }}</p>
+        {% if next_meeting.announcement_exists %}
+        <h3 class="story-row__title"><a href="news/{{ next_meeting.announcement_html }}">{{ topic }}</a></h3>
+        {% else %}
+        <h3 class="story-row__title">{{ topic }}</h3>
+        {% endif %}
+        {% if talk.speaker %}
+        <p class="note story-row__excerpt"><strong>{{ talk.speaker }}</strong>{% if talk.speaker_bio %}, {{ talk.speaker_bio }}{% endif %}</p>
+        {% endif %}
+    </div>
+    <a href="{{ site.registration_url }}" target="_blank" class="btn-solid next-meeting__register">Register</a>
+    <div class="next-meeting__stamp">
+        <img src="{{ next_meeting.image or 'images/robot-logo.png' }}" alt="" class="next-meeting__image">
+    </div>
+</article>

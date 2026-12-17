@@ -119,6 +119,17 @@ button, input, select, textarea {
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
 }
 
+/* The home page airmail row is paper in both themes, so it keeps the light
+ * colors, on a deeper cream than the page. */
+.next-meeting {
+  --primary: #d00029;
+  --primary-hover: #a80021;
+  --airmail-blue: #24508f;
+  --bg-card: #fbf1d9;
+  --text: #0a0a0a;
+  --text-muted: #4a4a4a;
+}
+
 /* Archivo Narrow throughout (Option D's single condensed-grotesk system),
  * body text included, not just headings. */
 body {

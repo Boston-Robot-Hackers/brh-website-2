@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # test_page_intros — Home mission text and "Next" line, page intros, default banners
 # Author: Pito Salas and Claude Code
-# Version: 3
+# Version: 4
 # Created: 2026-11-05
-# Updated: 2026-11-05
+# Updated: 2026-12-16
 # Open Source Under MIT license
 import pytest
 from content_manager import ContentManager
@@ -37,21 +37,10 @@ def page_html(built_site, page):
     return (built_site.dist_dir / f"{page}.html").read_text()
 
 
-def test_home_shows_mission_then_rule_then_next_meetings(built_site):
+def test_home_shows_mission_in_the_lead(built_site):
     html = page_html(built_site, "index")
-    after_body_start = html.split('class="home-lead__body">')[1]
-    body = after_body_start.split('class="home-lead__byline"')[0]
-    mission_at = body.index("Boston Robot Hackers is a community-driven")
-    rule_at = body.index("<hr/>")
-    next_line = body[rule_at:]
-    assert mission_at < rule_at
-    assert "<strong>" in next_line or "No upcoming meetings scheduled" in next_line
-
-
-def test_next_line_shows_at_most_two_meetings_with_labels(built_site):
-    meetings = built_site.content_manager.get_future_meetings()
-    line = built_site.content_manager.format_future_meetings_section(meetings)
-    assert line.count("<strong>") == min(len(meetings), 2)
+    lead = html.split('class="home-lead__body">')[1].split("home-lead__byline")[0]
+    assert "Boston Robot Hackers is a community-driven" in lead
 
 
 def test_missing_home_text_raises(tmp_path):

@@ -6,7 +6,7 @@
     <div class="story-row__thumb placeholder">NEWS</div>
     {% endif %}
     <div class="story-row__body">
-        <p class="label story-row__meta">{{ formatted_date }}</p>
+        <p class="label story-row__meta">Posted {{ metadata.published_date | format_date }}</p>
         <h3 class="story-row__title"><a href="news/{{ id }}.html">{{ title }}</a></h3>
         <p class="note story-row__excerpt">{{ excerpt }}</p>
     </div>

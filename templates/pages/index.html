@@ -8,6 +8,9 @@
     <div class="home-grid">
         <div class="home-grid__river">
             <h2 class="section-heading"><a href="whatsnew.html">{{ site.news_title }}</a></h2>
+            {% if next_meeting %}
+            {% include 'components/next-meeting.html' %}
+            {% endif %}
             {{ news_content }}
             <a href="whatsnew.html" class="btn-outline">{{ site.news_button_text }}</a>
 

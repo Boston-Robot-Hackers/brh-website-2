@@ -19,6 +19,7 @@ meetings:
     date: 2027-04-08
     kind: main
     speaker: "Bruce Blumberg"
+    speaker_bio: "founder of the MIT Media Lab's Synthetic Characters Group and a designer of robots that work alongside people."
     topic: "Topics in Robotics"
     text: "Bruce Blumberg has spent his career focusing on how people and machines understand each other. He worked on products with Steve Jobs at Apple and NeXT, founded the Synthetic Characters Group at the MIT Media Lab, and designed robots that work safely alongside people at Rethink Robotics and Universal Robots."
     announcement: "35-april-talk-announcement.md"
@@ -39,6 +40,7 @@ meetings:
     date: 2027-02-11
     kind: main
     speaker: "Nikhil Rai"
+    speaker_bio: "who leads product and industry marketing at QNX and has 18+ years in embedded systems."
     topic: "When and why does a robot require a real-time operating system?"
     text: "Nikhil Rai leads global product and industry marketing for QNX's foundational products and industrial automation business, and brings more than 18 years in embedded systems, with earlier roles at Bosch, MathWorks, PTC and Jama Software."
     announcement: "34-february-talk-announcement.md"
@@ -51,6 +53,7 @@ meetings:
     date: 2027-01-14
     kind: main
     speaker: "Tully Foote"
+    speaker_bio: "Open Source Lead at Intrinsic and an early ROS developer at Willow Garage."
     topic: "Intrinsic Core"
     blurb: "What the newly open-sourced Intrinsic Core is, and what you can do with it."
     text: "Tully Foote, the Open Source Lead at Intrinsic and one of the early ROS developers at Willow Garage, will present the Intrinsic Core, recently released under Apache 2.0 by Intrinsic. We'll cover what it is and what you can do with it."

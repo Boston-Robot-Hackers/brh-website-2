@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # test_page_builder — Tests for PageBuilder rendering and meeting grouping
 # Author: Pito Salas and Claude Code
-# Version: 4
+# Version: 5
 # Created: 2026-09-21
-# Updated: 2026-11-05
+# Updated: 2026-12-16
 # Open Source Under MIT license
 from datetime import date
 
@@ -215,7 +215,6 @@ def rich_page_builder(dist):
         "cards/project-card.html": "{{ title }}",
         "cards/project-listing-item.html": "{{ project.title }}",
         "cards/member-card.html": "{{ name }}",
-        "components/upcoming-meetings-calendar.html": "{{ meetings | length }}",
     }
     env = Environment(loader=DictLoader(templates))
     return PageBuilder(env, dist, {"name": "BRH"})
@@ -227,18 +226,6 @@ def make_news_item(slug, title):
         "title": title,
         "date": "2024-01-01",
         "metadata": {},
-        "image": "",
-        "text": "",
-        "excerpt": "",
-    }
-
-
-def make_meeting_item(slug, title, date_str, kind="main"):
-    return {
-        "id": slug,
-        "title": title,
-        "date": date_str,
-        "metadata": {"date": date_str, "time": "7pm", "kind": kind},
         "image": "",
         "text": "",
         "excerpt": "",
@@ -304,68 +291,6 @@ class TestRenderCards:
         ]
         result = rich_page_builder.render_member_cards(members)
         assert "Alice" in result
-
-
-class TestRenderUpcomingCalendar:
-    def test_renders_meetings_within_window(self, rich_page_builder):
-        from datetime import date, timedelta
-
-        future_date = (date.today() + timedelta(days=30)).isoformat()
-        meetings = [make_meeting_item("future", "Future Meeting", future_date)]
-        result = rich_page_builder.render_upcoming_meetings_calendar(meetings)
-        empty_result = rich_page_builder.render_upcoming_meetings_calendar([])
-        assert len(result) > len(empty_result)
-
-    def test_skips_meetings_beyond_window(self, rich_page_builder):
-        meetings = [make_meeting_item("future", "Far Future Meeting", "2099-12-31")]
-        result = rich_page_builder.render_upcoming_meetings_calendar(meetings)
-        empty_result = rich_page_builder.render_upcoming_meetings_calendar([])
-        assert result == empty_result
-
-    def test_skips_meetings_older_than_window(self, rich_page_builder):
-        meetings = [make_meeting_item("old", "Old Meeting", "2020-01-01")]
-        result = rich_page_builder.render_upcoming_meetings_calendar(meetings)
-        empty_result = rich_page_builder.render_upcoming_meetings_calendar([])
-        assert result == empty_result
-
-    def test_empty_list_returns_empty(self, rich_page_builder):
-        assert rich_page_builder.render_upcoming_meetings_calendar([]) == ""
-
-    def test_excludes_meeting_from_yesterday(self, rich_page_builder):
-        from datetime import date, timedelta
-
-        yesterday = (date.today() - timedelta(days=1)).isoformat()
-        meetings = [make_meeting_item("yesterday", "Yesterday Meeting", yesterday)]
-        result = rich_page_builder.render_upcoming_meetings_calendar(meetings)
-        empty_result = rich_page_builder.render_upcoming_meetings_calendar([])
-        assert result == empty_result
-
-    def test_includes_meeting_dated_today(self, rich_page_builder):
-        from datetime import date
-
-        today = date.today().isoformat()
-        meetings = [make_meeting_item("today", "Today Meeting", today)]
-        result = rich_page_builder.render_upcoming_meetings_calendar(meetings)
-        empty_result = rich_page_builder.render_upcoming_meetings_calendar([])
-        assert len(result) > len(empty_result)
-
-    def test_excludes_past_meeting_when_future_meeting_present(self, rich_page_builder):
-        from datetime import date, timedelta
-
-        past_meeting = make_meeting_item(
-            "past", "Past Meeting", (date.today() - timedelta(days=2)).isoformat()
-        )
-        future_meeting = make_meeting_item(
-            "future", "Future Meeting", (date.today() + timedelta(days=10)).isoformat()
-        )
-
-        result_both = rich_page_builder.render_upcoming_meetings_calendar(
-            [past_meeting, future_meeting]
-        )
-        result_future_only = rich_page_builder.render_upcoming_meetings_calendar(
-            [future_meeting]
-        )
-        assert result_both == result_future_only
 
 
 class TestBuildRelatedReportsMap:

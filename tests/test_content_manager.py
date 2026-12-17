@@ -1,35 +1,15 @@
 #!/usr/bin/env python3
 # test_content_manager — Tests for ContentManager loading, sorting, meetings, and talks
 # Author: Pito Salas and Claude Code
-# Version: 5
+# Version: 6
 # Created: 2026-09-21
-# Updated: 2026-11-05
+# Updated: 2026-12-16
 # Open Source Under MIT license
 from datetime import date
 
 import pytest
 from content_manager import ContentManager, ContentType, format_long_date
-from jinja2 import DictLoader, Environment
 from meeting_fixtures import write_meeting
-
-NEXT_MEETINGS_TEMPLATE = (
-    "{% if not meetings %}<p><em>No upcoming meetings scheduled</em></p>"
-    "{% else %}<p>{% for m in meetings %}<strong>{{ m.label }}:</strong> "
-    '{% if m.url %}<a href="{{ m.url }}">{{ m.datetime_str }}</a>'
-    "{% else %}{{ m.datetime_str }}{% endif %}"
-    "{% if not loop.last %} | {% endif %}{% endfor %}</p>{% endif %}"
-)
-
-
-@pytest.fixture
-def jinja_env():
-    return Environment(
-        loader=DictLoader(
-            {
-                "components/upcoming-meetings-next.html": NEXT_MEETINGS_TEMPLATE,
-            }
-        )
-    )
 
 
 class TestProcessMarkdownFile:
@@ -243,7 +223,7 @@ class TestGetAllContent:
         assert "Template" not in [item["title"] for item in items]
 
 
-class TestNextMeetingsLine:
+class TestFutureMeetings:
     def test_get_future_meetings_excludes_past(self, tmp_content_dir):
         cm = ContentManager(tmp_content_dir)
         ids = [m["id"] for m in cm.get_future_meetings()]
@@ -255,43 +235,10 @@ class TestNextMeetingsLine:
         ids = [m["id"] for m in cm.get_future_meetings()]
         assert ids == ["near", "meeting-future"]
 
-    def test_format_future_meetings_empty_list(self, tmp_content_dir, jinja_env):
-        cm = ContentManager(tmp_content_dir, jinja_env)
-        result = cm.format_future_meetings_section([])
-        assert "No upcoming meetings" in result
-
-    def test_format_future_meetings_shows_at_most_two(self, tmp_content_dir, jinja_env):
-        for i in range(3):
-            write_meeting(
-                tmp_content_dir, f"extra-{i}", date=f"2099-0{i + 1}-10", kind="main"
-            )
-        cm = ContentManager(tmp_content_dir, jinja_env)
-        meetings = cm.get_future_meetings()
-        result = cm.format_future_meetings_section(meetings)
-        assert result.count("<strong>") <= 2
-
     def test_get_future_meetings_no_calendar_file_raises(self, tmp_path):
         cm = ContentManager(tmp_path)
         with pytest.raises(FileNotFoundError):
             cm.get_future_meetings()
-
-    def test_format_future_meetings_with_announcement(self, tmp_content_dir, jinja_env):
-        news_dir = tmp_content_dir / "news"
-        (news_dir / "2099-01-01-announce.md").write_text(
-            "---\ntitle: Announcement\n---\nDetails.\n"
-        )
-        write_meeting(
-            tmp_content_dir,
-            "linked",
-            date="2099-06-15",
-            kind="main",
-            announcement="2099-01-01-announce.md",
-        )
-        cm = ContentManager(tmp_content_dir, jinja_env)
-        linked = [m for m in cm.get_future_meetings() if m["id"] == "linked"]
-        assert len(linked) == 1
-        result = cm.format_future_meetings_section(linked)
-        assert "<a href=" in result
 
     def test_process_single_content_file(self, tmp_content_dir):
         cm = ContentManager(tmp_content_dir)
