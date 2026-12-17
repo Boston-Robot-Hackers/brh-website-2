@@ -15,6 +15,18 @@ defaults:
     announcement: "6-hands-on-meeting.md"
 
 meetings:
+  - id: 36-meeting
+    date: 2027-04-08
+    kind: main
+    speaker: "Bruce Blumberg"
+    topic: "Topics in Robotics"
+    text: "Bruce Blumberg has spent his career focusing on how people and machines understand each other. He worked on products with Steve Jobs at Apple and NeXT, founded the Synthetic Characters Group at the MIT Media Lab, and designed robots that work safely alongside people at Rethink Robotics and Universal Robots."
+    announcement: "35-april-talk-announcement.md"
+
+  - id: 37-handson-meeting
+    date: 2027-04-07
+    kind: handson
+
   - id: 34-meeting
     date: 2027-03-11
     kind: main
@@ -26,6 +38,10 @@ meetings:
   - id: 32-meeting
     date: 2027-02-11
     kind: main
+    speaker: "Nikhil Rai"
+    topic: "When and why does a robot require a real-time operating system?"
+    text: "Nikhil Rai leads global product and industry marketing for QNX's foundational products and industrial automation business, and brings more than 18 years in embedded systems, with earlier roles at Bosch, MathWorks, PTC and Jama Software."
+    announcement: "34-february-talk-announcement.md"
 
   - id: 33-handson-meeting
     date: 2027-02-10

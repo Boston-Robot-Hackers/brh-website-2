@@ -10,25 +10,31 @@ leftovers need manual cleanup (design record in
 * In Namecheap Advanced DNS for `bostonrobothackers.com`, delete the
   `pupper` CNAME record (→ `boston-robot-hackers.github.io.`).
 
-**Nov 11 hands-on meeting**: moved from Nov 25 on 2026-11-04, and it falls on
-Veterans Day. Confirm the space is open and let members know.
-
-**Dec 10 announcement**: Joe Jones on "The Unlikely Story of Roomba",
-replacing Addisu Taddese, who cancelled. The image is a Roomba product photo,
-not a headshot. Its lightning talks are still TBD.
+**Meeting reports**: Nov 12 (Yun Chang) and Dec 10 (Joe Jones) have no `report`
+in `content/calendar.yaml`. Add one to each if a report gets written.
 
 **Jan 14 announcement**: Tully Foote on Intrinsic Core.
 `content/news/31-january-talk-announcement.md` is published with Tully's
 headshot. Its lightning talks are still TBD.
 
-**Speakers to confirm**: the 2 main meetings on 2027-02-11 and 2027-03-11 have
-no speaker yet, so they show the "Speaker and topic to be announced." default,
-and "TBD" in `upcoming-talks.txt`.
+**Feb 11 and Apr 8 announcements**: Nikhil Rai (real-time operating systems)
+and Bruce Blumberg ("Topics in Robotics"), in
+`content/news/34-february-talk-announcement.md` and
+`content/news/35-april-talk-announcement.md`. Both still need:
+
+* A headshot (`image`). They are the only news posts without one.
+* A talk description, in place of "More details about this talk to come."
+* Lightning talks, now TBD.
+
+**Speaker to confirm**: the main meeting on 2027-03-11 has no speaker yet, so
+it shows the "Speaker and topic to be announced." default, and "TBD" in
+`upcoming-talks.txt`.
 
 * When a speaker is confirmed, edit that entry in `content/calendar.yaml`:
   add `speaker`, `topic`, `text`, and `announcement`. Once both `speaker`
   and `topic` are set, `upcoming-talks.txt` names them and `meetings.ics`
   gets a named event.
+* Main meetings are always on the second Thursday of the month.
 
 **Speaker page follow-ups**: `content/pages/speaker-tips.md` is now an FAQ,
 and these are still open:

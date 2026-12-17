@@ -4,6 +4,16 @@ Completed-work log. `process/02-doc/current.md`'s `## Open` section is the only
 part that matters for new work; entries move here once done, per
 `.claude/process.md`'s checkpoint step.
 
+## 2026-12-16 (February and April speakers)
+
+* Feb 11: Nikhil Rai, "When and why does a robot require a real-time operating
+  system?". Apr 8: Bruce Blumberg, "Topics in Robotics".
+* Each has a calendar entry and an announcement page with the full bio.
+* Added the April main meeting and the April 7 hands-on meeting to
+  `content/calendar.yaml`.
+* Dropped the Nov 11 and Dec 10 reminders from `current.md`, since both
+  meetings have passed.
+
 ## 2026-11-21 (ROSbot list summaries inline)
 
 * Chore 49: on the Build-A-ROSBot overview, each session's and resource's
